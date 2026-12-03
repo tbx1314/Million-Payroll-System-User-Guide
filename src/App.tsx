@@ -42,7 +42,7 @@ export function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+    <div className="flex min-h-screen flex-col bg-background text-slate-900">
       <Navbar
         chapters={guideChapters}
         activeChapterId={activeChapter.id}
@@ -63,7 +63,7 @@ export function App() {
         />
       </div>
 
-      <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
+      <footer className="border-t py-4 text-center text-xs border-border bg-background text-muted-foreground">
         Copyright © Rockbell International Software Pte Ltd. All Rights
         Reserved.
       </footer>

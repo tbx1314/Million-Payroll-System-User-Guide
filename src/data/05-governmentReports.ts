@@ -7,7 +7,7 @@ export const governmentReportsChapter: GuideChapter = {
   topics: [
     {
       id: "cpf-reports",
-      title: "CPF",
+      title: "CPF Reports",
       menuPath: "Reports -> Government Reports -> CPF 91 Payment Advice",
       steps: [],
     },

@@ -40,7 +40,7 @@ export function Navbar({
   }, [chapters]);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+    <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
         {/* 1. Company Logo */}
         <div className="flex h-10 shrink-0 items-center">
@@ -51,7 +51,7 @@ export function Navbar({
           />
         </div>
 
-        <div className="h-5 w-px shrink-0 bg-slate-200" />
+        <div className="h-5 w-px shrink-0 bg-border" />
 
         {/* 2. Infinite Loop Chapter Picker */}
         <div className="min-w-0 flex-1">

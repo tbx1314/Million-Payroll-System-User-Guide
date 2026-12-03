@@ -161,8 +161,8 @@ export function ChapterNavPicker({
             onClick={() => handleSelect(chapter, idx)}
             className={`relative flex h-9 shrink-0 cursor-pointer items-center px-3 text-base whitespace-nowrap transition-colors ${
               isVisualActive
-                ? "font-semibold text-[#1e3a6d]"
-                : "text-slate-500 hover:text-slate-900"
+                ? "font-semibold text-primary"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <span>

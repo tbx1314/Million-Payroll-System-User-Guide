@@ -153,11 +153,11 @@ export function MorphingSearch({
     () => true,
     () => false,
   );
-  
+
   if (open && !backgroundScrollLocked) {
     setBackgroundScrollLocked(true);
   }
-  
+
   useEffect(() => {
     measureAnchor();
     const anchor = anchorRef.current;

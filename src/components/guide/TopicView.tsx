@@ -62,11 +62,11 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
     <article className="min-w-0 flex-1 px-4 py-8 sm:px-8 lg:px-12">
       {/* Chapter Banner */}
       <ScrollReveal y={12} blur={6} duration={0.45}>
-        <div className="mb-10 border-b border-slate-200 pb-6">
-          <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-[#1e3a6d]">
+        <div className="mb-10 border-b border-border pb-6">
+          <span className="inline-block rounded-full bg-card px-3 py-1 text-xs font-semibold text-primary">
             Chapter {chapter.chapterNumber}
           </span>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {chapter.title}
           </h1>
         </div>
@@ -74,7 +74,7 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
 
       {/* All Sub-Topics in this Chapter */}
       {chapter.topics.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+        <div className="rounded-xl border border-dashed border-border-strong bg-card p-10 text-center text-sm text-muted-foreground">
           Content and updated screenshots for <strong>{chapter.title}</strong>{" "}
           are coming soon.
         </div>
@@ -88,13 +88,13 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
             >
               {/* Sub-Topic Heading & Menu Path */}
               <ScrollReveal y={16} blur={8}>
-                <div className="border-l-4 border-[#1e3a6d] pl-4">
-                  <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+                <div className="border-l-4 border-primary pl-4">
+                  <h2 className="text-xl font-bold text-foreground sm:text-2xl">
                     {topic.title}
                   </h2>
                   {topic.menuPath && (
-                    <div className="mt-2 inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-1 font-mono text-xs text-slate-700">
-                      <FolderTree className="h-3.5 w-3.5 text-[#1e3a6d]" />
+                    <div className="mt-2 inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-1 font-mono text-xs text-foreground">
+                      <FolderTree className="h-3.5 w-3.5 text-primary" />
                       <span>{topic.menuPath}</span>
                     </div>
                   )}
@@ -104,7 +104,7 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
               {/* Steps inside this Sub-Topic */}
               {topic.steps.length === 0 ? (
                 <ScrollReveal y={16} blur={6}>
-                  <div className="rounded-xl border border-dashed border-slate-200 bg-white p-6 text-sm text-slate-400">
+                  <div className="rounded-xl border border-dashed border-border bg-card p-6 text-sm text-slate-400">
                     Steps and screenshots for <strong>{topic.title}</strong>{" "}
                     will be added here.
                   </div>
@@ -121,22 +121,22 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
                         y={20}
                         blur={8}
                         delay={Math.min(stepIndex * 0.05, 0.2)}
-                        className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
+                        className="rounded-xl border border-border bg-card p-5 shadow-none sm:p-6"
                       >
                         <div className="flex items-start gap-3.5">
                           {step.stepNumber && (
-                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1e3a6d] text-xs font-bold text-white">
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
                               {step.stepNumber}
                             </span>
                           )}
 
                           <div className="min-w-0 flex-1 space-y-3">
-                            <p className="text-base leading-relaxed font-medium text-slate-800">
+                            <p className="text-base leading-relaxed font-medium text-foreground">
                               {step.instruction}
                             </p>
 
                             {step.subNotes && step.subNotes.length > 0 && (
-                              <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-600">
+                              <ul className="list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
                                 {step.subNotes.map((note, i) => (
                                   <li key={i}>{note}</li>
                                 ))}
@@ -185,7 +185,7 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
                                   <TiltCard
                                     key={imgIdx}
                                     max={6}
-                                    className="overflow-hidden rounded-lg border border-slate-200 bg-slate-50 shadow-xs"
+                                    className="overflow-hidden rounded-lg border border-border bg-slate-50 shadow-none"
                                   >
                                     <figure>
                                       <div
@@ -203,7 +203,7 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
                                         </span>
                                       </div>
                                       {img.caption && (
-                                        <figcaption className="border-t border-slate-200 bg-white px-4 py-2 text-center text-xs text-slate-500">
+                                        <figcaption className="border-t border-border bg-card px-4 py-2 text-center text-xs text-muted-foreground">
                                           {img.caption}
                                         </figcaption>
                                       )}
@@ -233,14 +233,14 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
           <button
             type="button"
             onClick={() => setZoomedImage(null)}
-            className="absolute top-4 right-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
+            className="absolute top-4 right-4 rounded-full bg-card/10 p-2 text-white hover:bg-card/20"
           >
             <X className="h-6 w-6" />
           </button>
           <img
             src={zoomedImage.src}
             alt={zoomedImage.alt}
-            className="max-h-[90vh] max-w-[95vw] rounded-lg bg-white p-2 shadow-2xl"
+            className="max-h-[90vh] max-w-[95vw] rounded-lg bg-card p-2 shadow-2xl"
           />
         </div>
       )}
