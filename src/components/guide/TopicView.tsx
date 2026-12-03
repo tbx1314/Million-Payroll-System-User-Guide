@@ -184,7 +184,6 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
                                 {stepImages.map((img, imgIdx) => (
                                   <TiltCard
                                     key={imgIdx}
-                                    glare={false}
                                     max={6}
                                     className="overflow-hidden rounded-lg border border-slate-200 bg-slate-50 shadow-xs"
                                   >

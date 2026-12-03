@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import rockbellLogo from "@/assets/rockbell_logo.png";
 import type { GuideChapter } from "@/types/guide";
 import { ChapterNavPicker } from "./ChapterNavPicker";
@@ -21,24 +21,6 @@ export function Navbar({
   onSelectChapter,
   onSelectTopic,
 }: NavbarProps) {
-  const [searchOpen, setSearchOpen] = useState(false);
-
-  // Ensure pressing Esc always closes the search modal
-  useEffect(() => {
-    if (!searchOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        e.stopPropagation();
-        setSearchOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown, true);
-    return () => window.removeEventListener("keydown", handleKeyDown, true);
-  }, [searchOpen]);
-
   const searchItems: MorphingSearchItem[] = useMemo(() => {
     return chapters.flatMap((chapter) =>
       chapter.topics.map((topic) => ({
@@ -65,7 +47,7 @@ export function Navbar({
           <img
             src={rockbellLogo}
             alt="Rockbell Software Pte Ltd"
-            className="h-4 w-auto object-contain"
+            className="h-5 w-auto object-contain"
           />
         </div>
 
@@ -81,16 +63,11 @@ export function Navbar({
         </div>
 
         {/* 3. Morphing Search Bar */}
-        <div className="flex h-2 w-48 shrink-0 items-center sm:w-55">
+        <div className="w-36 shrink-0 sm:w-48">
           <MorphingSearch
             items={searchItems}
-            open={searchOpen}
-            onOpenChange={setSearchOpen}
             placeholder="Search guide..."
-            onSelect={(item) => {
-              onSelectTopic(item.id);
-              setSearchOpen(false);
-            }}
+            onSelect={(item) => onSelectTopic(item.id)}
           />
         </div>
       </div>

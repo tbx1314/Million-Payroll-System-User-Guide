@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
 import type { GuideChapter } from "@/types/guide";
 
 interface ChapterNavPickerProps {
@@ -15,9 +14,11 @@ export function ChapterNavPicker({
 }: ChapterNavPickerProps) {
   const containerRef = useRef<HTMLElement>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const isClickScrollingRef = useRef(false);
+  const scrollTimerRef = useRef<number | null>(null);
   const count = chapters.length;
 
-  // Render 3 copies so chapters wrap endlessly on both ends
+  // 3 copies act as a seamless buffer; onScroll wraps infinitely across them
   const loopedChapters = [...chapters, ...chapters, ...chapters];
 
   const activeChapterIdx = Math.max(
@@ -28,9 +29,16 @@ export function ChapterNavPicker({
   const [visualIndex, setVisualIndex] = useState<number>(
     count + activeChapterIdx,
   );
-  const [instantSwap, setInstantSwap] = useState(false);
+  const [prevChapterId, setPrevChapterId] = useState<string>(activeChapterId);
 
-  // Helper to get the exact scrollLeft needed to center an item
+  // Sync visualIndex during render when activeChapterId changes externally (e.g. from Search)
+  if (activeChapterId !== prevChapterId) {
+    setPrevChapterId(activeChapterId);
+    if (loopedChapters[visualIndex]?.id !== activeChapterId) {
+      setVisualIndex(count + activeChapterIdx);
+    }
+  }
+
   const getCenteredScrollLeft = (index: number) => {
     const container = containerRef.current;
     const el = itemRefs.current[index];
@@ -38,7 +46,7 @@ export function ChapterNavPicker({
     return el.offsetLeft - container.clientWidth / 2 + el.clientWidth / 2;
   };
 
-  // Initial centering on mount without animation
+  // Center active chapter on initial mount
   useEffect(() => {
     const container = containerRef.current;
     if (container) {
@@ -47,62 +55,90 @@ export function ChapterNavPicker({
         behavior: "instant",
       });
     }
+    return () => {
+      if (scrollTimerRef.current) window.clearTimeout(scrollTimerRef.current);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Sync if activeChapterId changes externally (e.g. picking a topic from Search)
+  // Scroll smoothly when activeChapterId changes externally (e.g. from Search)
   useEffect(() => {
-    const currentChapter = loopedChapters[visualIndex];
-    if (currentChapter?.id !== activeChapterId) {
-      const targetIdx = count + activeChapterIdx;
-      setInstantSwap(false);
-      setVisualIndex(targetIdx);
-      containerRef.current?.scrollTo({
-        left: getCenteredScrollLeft(targetIdx),
-        behavior: "smooth",
-      });
-    }
+    if (isClickScrollingRef.current) return;
+
+    const targetIdx = count + activeChapterIdx;
+    isClickScrollingRef.current = true;
+    containerRef.current?.scrollTo({
+      left: getCenteredScrollLeft(targetIdx),
+      behavior: "smooth",
+    });
+
+    if (scrollTimerRef.current) window.clearTimeout(scrollTimerRef.current);
+    scrollTimerRef.current = window.setTimeout(() => {
+      isClickScrollingRef.current = false;
+    }, 400);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeChapterId]);
 
-  // Silently recenter to the middle copy after wrapping past 1 or 6
-  useEffect(() => {
-    if (visualIndex >= count && visualIndex < count * 2) return;
+  // Infinite manual scroll wrap
+  const handleScroll = () => {
+    if (isClickScrollingRef.current) return;
+    const container = containerRef.current;
+    if (!container) return;
 
-    const middleIndex = count + (visualIndex % count);
-    const timer = window.setTimeout(() => {
-      // Disable bracket spring for 1 frame so it teleports in sync with scrollLeft
-      setInstantSwap(true);
-      containerRef.current?.scrollTo({
-        left: getCenteredScrollLeft(middleIndex),
-        behavior: "instant",
-      });
-      setVisualIndex(middleIndex);
+    const singleSetWidth = container.scrollWidth / 3;
+    if (singleSetWidth <= 0) return;
 
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setInstantSwap(false);
-        });
-      });
-    }, 360);
+    // Scrolled too far left -> jump forward by 1 full set
+    if (container.scrollLeft < singleSetWidth * 0.4) {
+      container.scrollLeft += singleSetWidth;
+      setVisualIndex((prev) => (prev < count ? prev + count : prev));
+    }
+    // Scrolled too far right -> jump backward by 1 full set
+    else if (container.scrollLeft > singleSetWidth * 1.6) {
+      container.scrollLeft -= singleSetWidth;
+      setVisualIndex((prev) => (prev >= count * 2 ? prev - count : prev));
+    }
+  };
 
-    return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visualIndex, count]);
+  // Allow vertical mouse wheel to scroll horizontally
+  const handleWheel = (e: React.WheelEvent<HTMLElement>) => {
+    const container = containerRef.current;
+    if (!container) return;
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      container.scrollLeft += e.deltaY;
+    }
+  };
 
   const handleSelect = (chapter: GuideChapter, idx: number) => {
-    setInstantSwap(false);
+    isClickScrollingRef.current = true;
     setVisualIndex(idx);
     containerRef.current?.scrollTo({
       left: getCenteredScrollLeft(idx),
       behavior: "smooth",
     });
     onSelectChapter(chapter);
+
+    // Normalize index back into the middle set after smooth scroll finishes
+    if (scrollTimerRef.current) window.clearTimeout(scrollTimerRef.current);
+    scrollTimerRef.current = window.setTimeout(() => {
+      const container = containerRef.current;
+      const middleIndex = count + (idx % count);
+      if (container && middleIndex !== idx) {
+        container.scrollTo({
+          left: getCenteredScrollLeft(middleIndex),
+          behavior: "instant",
+        });
+        setVisualIndex(middleIndex);
+      }
+      isClickScrollingRef.current = false;
+    }, 380);
   };
 
   return (
     <nav
       ref={containerRef}
+      onScroll={handleScroll}
+      onWheel={handleWheel}
       aria-label="Guide Chapters"
       style={{
         maskImage:
@@ -123,28 +159,13 @@ export function ChapterNavPicker({
             }}
             type="button"
             onClick={() => handleSelect(chapter, idx)}
-            className={`relative flex h-9 shrink-0 cursor-pointer items-center px-3 text-sm whitespace-nowrap transition-colors ${
+            className={`relative flex h-9 shrink-0 cursor-pointer items-center px-3 text-base whitespace-nowrap transition-colors ${
               isVisualActive
                 ? "font-semibold text-[#1e3a6d]"
                 : "text-slate-500 hover:text-slate-900"
             }`}
           >
-            {isVisualActive && (
-              <motion.span
-                layoutId="straight-arc-bracket"
-                transition={
-                  instantSwap
-                    ? { duration: 0 }
-                    : { type: "spring", stiffness: 420, damping: 32 }
-                }
-                className="pointer-events-none absolute inset-0 flex items-center justify-between text-base font-bold text-[#1e3a6d]"
-              >
-                <span>[</span>
-                <span>]</span>
-              </motion.span>
-            )}
-
-            <span className="px-1">
+            <span>
               {chapter.chapterNumber}. {chapter.title}
             </span>
           </button>
