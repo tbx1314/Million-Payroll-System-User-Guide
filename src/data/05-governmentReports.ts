@@ -26,7 +26,7 @@ export const governmentReportsChapter: GuideChapter = {
     },
     {
       id: "ir8a-reports",
-      title: "IR8A",
+      title: "IR8A Reports",
       menuPath: "Reports -> Government Reports -> IR8A Form",
       steps: [],
     },

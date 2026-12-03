@@ -6,8 +6,8 @@ export const companyReportsChapter: GuideChapter = {
   title: "Company Reports",
   topics: [
     {
-      id: "personal-report",
-      title: "Personal Report",
+      id: "personnel-report",
+      title: "Personnel Report",
       menuPath: "Reports -> Personal Reports",
       steps: [],
     },
