@@ -1,20 +1,29 @@
 import { useEffect, useState } from "react";
 import type { GuideChapter } from "@/types/guide";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
+import { TextReveal } from "@/components/motion/text-reveal";
+import { ChromaticTextReveal } from "@/components/motion/chromatic-reveal";
 import { TiltCard } from "@/components/motion/tilt-card";
-
-import {
-  FolderTree,
-  ZoomIn,
-  X,
-  Info,
-  AlertTriangle,
-  Calculator,
-} from "lucide-react";
+import { FolderTree, ZoomIn, X } from "lucide-react";
 
 interface TopicViewProps {
   chapter: GuideChapter;
   onActiveTopicChange: (topicId: string) => void;
+}
+
+function formatBoldText(text: string) {
+  const parts = text.split(/(\*[^*]+\*)/g);
+
+  return parts.map((part, index) => {
+    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+      return (
+        <strong key={index} className="font-semibold text-foreground">
+          {part.slice(1, -1)}
+        </strong>
+      );
+    }
+    return part;
+  });
 }
 
 export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
@@ -67,7 +76,7 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
             Chapter {chapter.chapterNumber}
           </span>
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            {chapter.title}
+            <ChromaticTextReveal text={chapter.title} duration={1.1} />
           </h1>
         </div>
       </ScrollReveal>
@@ -81,16 +90,12 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
       ) : (
         <div className="space-y-16">
           {chapter.topics.map((topic) => (
-            <section
-              key={topic.id}
-              id={topic.id}
-              className="scroll-mt-24 space-y-6"
-            >
+            <section id={topic.id} className="scroll-mt-24 space-y-6">
               {/* Sub-Topic Heading & Menu Path */}
               <ScrollReveal y={16} blur={8}>
                 <div className="border-l-4 border-primary pl-4">
                   <h2 className="text-xl font-bold text-foreground sm:text-2xl">
-                    {topic.title}
+                    <ChromaticTextReveal text={topic.title} duration={1.0} />
                   </h2>
                   {topic.menuPath && (
                     <div className="mt-2 inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-1 font-mono text-xs text-foreground">
@@ -131,61 +136,41 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
                           )}
 
                           <div className="min-w-0 flex-1 space-y-3">
-                            <p className="text-base leading-relaxed font-medium text-foreground">
-                              {step.instruction}
-                            </p>
+                            <TextReveal
+                              text={step.instruction}
+                              stagger={0.035}
+                              delay={0.08}
+                              className="text-lg leading-relaxed font-bold text-foreground text-primary"
+                            />
 
                             {step.subNotes && step.subNotes.length > 0 && (
-                              <ul className="list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
+                              <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
                                 {step.subNotes.map((note, i) => (
-                                  <li key={i}>{note}</li>
+                                  <li key={i}>{formatBoldText(note)}</li>
                                 ))}
                               </ul>
                             )}
 
                             {step.callout && (
-                              <div
-                                className={`flex items-start gap-3 rounded-lg border p-3.5 text-sm ${
-                                  step.callout.type === "warning"
-                                    ? "border-amber-200 bg-amber-50 text-amber-900"
-                                    : step.callout.type === "formula"
-                                      ? "border-purple-200 bg-purple-50 font-mono text-purple-900"
-                                      : "border-blue-200 bg-blue-50 text-blue-900"
-                                }`}
-                              >
-                                {step.callout.type === "warning" ? (
-                                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-                                ) : step.callout.type === "formula" ? (
-                                  <Calculator className="mt-0.5 h-4 w-4 shrink-0 text-purple-600" />
-                                ) : (
-                                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
-                                )}
-                                <div>
-                                  {step.callout.title && (
-                                    <p className="font-semibold">
-                                      {step.callout.title}
-                                    </p>
-                                  )}
-                                  <p className="mt-0.5">
-                                    {step.callout.content}
+                              <div className="mt-4 rounded-xl border border-border border-l-4 border-l-primary bg-background px-5 py-4 text-sm">
+                                {step.callout.title && (
+                                  <p className="mb-1 font-semibold text-foreground">
+                                    {step.callout.title}
                                   </p>
-                                </div>
+                                )}
+                                <p className="leading-relaxed text-muted-foreground">
+                                  {step.callout.content}
+                                </p>
                               </div>
                             )}
 
                             {stepImages.length > 0 && (
-                              <div
-                                className={`mt-4 grid gap-4 ${
-                                  stepImages.length > 1
-                                    ? "grid-cols-1 sm:grid-cols-2"
-                                    : "grid-cols-1"
-                                }`}
-                              >
+                              <div className="mt-4 flex flex-col items-center gap-4">
                                 {stepImages.map((img, imgIdx) => (
                                   <TiltCard
                                     key={imgIdx}
                                     max={6}
-                                    className="overflow-hidden rounded-lg border border-border bg-slate-50 shadow-none"
+                                    className="w-fit max-w-full overflow-hidden rounded-lg border border-border bg-background shadow-none hover:border-primary hover:ring-3 hover:ring-primary/30"
                                   >
                                     <figure>
                                       <div
@@ -195,7 +180,7 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
                                         <img
                                           src={img.src}
                                           alt={img.alt}
-                                          className="mx-auto max-h-[420px] w-auto object-contain p-2"
+                                          className="block max-h-[420px] w-auto max-w-full object-contain"
                                         />
                                         <span className="absolute right-3 bottom-3 flex items-center gap-1 rounded-md bg-slate-900/75 px-2.5 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100">
                                           <ZoomIn className="h-3.5 w-3.5" />

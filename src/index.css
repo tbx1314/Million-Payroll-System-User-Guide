@@ -37,7 +37,7 @@
 }
 
 :root {
-  --background: #faf9f5;
+  --background: #f3f2eb;
   --foreground: #141413;
   --card: #efe9de;
   --card-foreground: #141413;
@@ -56,7 +56,7 @@
   --border-strong: #cfc5b6;
   --input: #e2dbd0;
   --ring: #f36f21;
-  --radius: 0.75rem;
+  --radius: 0.6rem;
 }
 
 @layer base {

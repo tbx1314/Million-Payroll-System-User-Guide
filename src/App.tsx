@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { guideChapters } from "@/data";
 import { Navbar } from "@/components/layout/Navbar";
 import { Sidebar } from "@/components/layout/Sidebar";
@@ -12,10 +12,24 @@ export function App() {
     guideChapters[0]?.topics[0]?.id || "",
   );
 
+  const isClickScrolling = useRef(false);
+  const scrollTimeout = useRef<number | null>(null);
+
   const activeChapter =
     guideChapters.find((c) => c.id === activeChapterId) || guideChapters[0];
 
+  const lockScrollSpy = (duration = 750) => {
+    isClickScrolling.current = true;
+    if (scrollTimeout.current) {
+      window.clearTimeout(scrollTimeout.current);
+    }
+    scrollTimeout.current = window.setTimeout(() => {
+      isClickScrolling.current = false;
+    }, duration);
+  };
+
   const scrollToTopic = (topicId: string) => {
+    lockScrollSpy();
     setActiveTopicId(topicId);
     requestAnimationFrame(() => {
       const el = document.getElementById(topicId);
@@ -26,6 +40,7 @@ export function App() {
   };
 
   const handleSelectChapter = (chapter: (typeof guideChapters)[number]) => {
+    lockScrollSpy();
     setActiveChapterId(chapter.id);
     setActiveTopicId(chapter.topics[0]?.id || "");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -41,8 +56,14 @@ export function App() {
     scrollToTopic(topicId);
   };
 
+  const handleScrollSpyChange = (topicId: string) => {
+    if (!isClickScrolling.current) {
+      setActiveTopicId(topicId);
+    }
+  };
+
   return (
-    <div className="flex min-h-screen flex-col bg-background text-slate-900">
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Navbar
         chapters={guideChapters}
         activeChapterId={activeChapter.id}
@@ -59,11 +80,11 @@ export function App() {
 
         <TopicView
           chapter={activeChapter}
-          onActiveTopicChange={setActiveTopicId}
+          onActiveTopicChange={handleScrollSpyChange}
         />
       </div>
 
-      <footer className="border-t py-4 text-center text-xs border-border bg-background text-muted-foreground">
+      <footer className="border-t border-border bg-background py-4 text-center text-xs text-muted-foreground">
         Copyright © Rockbell International Software Pte Ltd. All Rights
         Reserved.
       </footer>

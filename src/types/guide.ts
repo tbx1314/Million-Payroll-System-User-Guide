@@ -3,12 +3,10 @@ export interface GuideImage {
   src: string; // Path inside public/, e.g., '/images/1_get_started/01-login.png'
   alt: string; // Accessibility text describing the screenshot
   caption?: string; // Optional note displayed underneath the image
-  isUpdated?: boolean; // Tracks whether you have replaced the old 2022 screenshot
 }
 
 // 2. Structure for highlighted callout boxes (warnings, formulas, or tips)
 export interface GuideCallout {
-  type: "info" | "warning" | "formula";
   title?: string;
   content: string;
 }

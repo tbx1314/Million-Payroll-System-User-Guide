@@ -47,7 +47,7 @@ export function Navbar({
           <img
             src={rockbellLogo}
             alt="Rockbell Software Pte Ltd"
-            className="h-5 w-auto object-contain"
+            className="h-6 w-auto object-contain"
           />
         </div>
 
@@ -63,7 +63,7 @@ export function Navbar({
         </div>
 
         {/* 3. Morphing Search Bar */}
-        <div className="w-36 shrink-0 sm:w-48">
+        <div className="w-36 shrink-0 sm:w-78">
           <MorphingSearch
             items={searchItems}
             placeholder="Search guide..."
