@@ -223,38 +223,43 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
                             {/* Collapsible Field & Column Reference */}
                             {step.fieldHints && step.fieldHints.length > 0 && (
                               <div className="mx-auto mt-4 w-full max-w-2xl">
-                                <BouncyAccordion
-                                  classNames={{
-                                    item: "border border-border-strong bg-background shadow-2xs transition-colors hover:border-primary/60",
-                                    trigger: "min-h-[44px] cursor-pointer px-4",
-                                    title:
-                                      "text-sm font-semibold text-foreground",
-                                    chevron: "text-primary",
-                                  }}
-                                  items={[
-                                    {
-                                      id: `${topic.id}-step-${step.stepNumber}-fields`,
-                                      title: `Field & Column Reference (${step.fieldHints.length})`,
-                                      description: (
-                                        <dl className="divide-y divide-border/70 border-t border-border/70 pt-3 text-sm">
-                                          {step.fieldHints.map((hint, idx) => (
-                                            <div
-                                              key={idx}
-                                              className="grid grid-cols-1 gap-1 py-2.5 first:pt-0 last:pb-0 sm:grid-cols-[190px_1fr] sm:gap-4"
-                                            >
-                                              <dt className="font-semibold text-foreground">
-                                                {hint.field}
-                                              </dt>
-                                              <dd className="leading-relaxed text-muted-foreground">
-                                                {hint.description}
-                                              </dd>
-                                            </div>
-                                          ))}
-                                        </dl>
-                                      ),
-                                    },
-                                  ]}
-                                />
+                                <div className="field-hint-glow">
+                                  <BouncyAccordion
+                                    classNames={{
+                                      item: "bg-background shadow-2xs",
+                                      trigger:
+                                        "min-h-[44px] cursor-pointer px-3",
+                                      title:
+                                        "text-sm font-semibold text-foreground",
+                                      chevron: "text-primary",
+                                    }}
+                                    items={[
+                                      {
+                                        id: `${topic.id}-step-${step.stepNumber}-fields`,
+                                        title: `Field & Column Reference (${step.fieldHints.length})`,
+                                        description: (
+                                          <dl className="divide-y divide-border/70 border-t border-border/70 pt-3 text-sm">
+                                            {step.fieldHints.map(
+                                              (hint, idx) => (
+                                                <div
+                                                  key={idx}
+                                                  className="grid grid-cols-1 gap-1 py-2.5 first:pt-0 last:pb-0 sm:grid-cols-[190px_1fr] sm:gap-4"
+                                                >
+                                                  <dt className="font-semibold text-foreground">
+                                                    {hint.field}
+                                                  </dt>
+                                                  <dd className="leading-relaxed text-muted-foreground">
+                                                    {hint.description}
+                                                  </dd>
+                                                </div>
+                                              ),
+                                            )}
+                                          </dl>
+                                        ),
+                                      },
+                                    ]}
+                                  />
+                                </div>
                               </div>
                             )}
                           </div>

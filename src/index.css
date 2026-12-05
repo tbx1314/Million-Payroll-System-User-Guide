@@ -90,3 +90,54 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+@property --led-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes led-strip-run {
+  0% {
+    background-position:
+      0% 0%,
+      120% 0;
+  }
+  100% {
+    background-position:
+      0% 0%,
+      -20% 0;
+  }
+}
+
+.field-hint-glow {
+  border-radius: 29.5px;
+  padding: 2.5px;
+  border: 2.5px solid transparent;
+  background-color: transparent;
+  background-image:
+    linear-gradient(var(--background), var(--background)),
+    linear-gradient(
+      90deg,
+      rgba(243, 111, 33, 0.15) 0%,
+      rgba(243, 111, 33, 0.15) 35%,
+      rgba(243, 111, 33, 0.65) 46%,
+      #ffd2b3 50%,
+      rgba(243, 111, 33, 0.65) 54%,
+      rgba(243, 111, 33, 0.15) 65%,
+      rgba(243, 111, 33, 0.15) 100%
+    );
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  background-size:
+    auto,
+    240% 100%;
+  background-position:
+    0% 0%,
+    120% 0;
+  animation: led-strip-run 2.2s linear infinite;
+  box-shadow: 0 2px 14px -4px rgba(243, 111, 33, 0.22);
+}
+
+.field-hint-glow:hover {
+  animation-play-state: paused;
+}
