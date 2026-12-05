@@ -14,7 +14,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open General Setup",
           image: {
-            src: "/public/images/2_general maintenance/1_setup_company_profile.png",
+            src: "/images/2_general maintenance/1_setup_company_profile.png",
             alt: "Navigate to System -> General Setup",
           },
           subNotes: [
@@ -25,7 +25,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Fill in Company General Information",
           image: {
-            src: "/public/images/2_general maintenance/2_setup_company_profile.png",
+            src: "/images/2_general maintenance/2_setup_company_profile.png",
             alt: "Fill in Company tab details in General Setup",
           },
           subNotes: [
@@ -52,7 +52,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 3,
           instruction: "Configure Transaction Settings",
           image: {
-            src: "/public/images/2_general maintenance/3_setup_company_profile.png",
+            src: "/images/2_general maintenance/3_setup_company_profile.png",
             alt: "Configure Transaction tab settings in General Setup",
           },
           subNotes: [
@@ -105,7 +105,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 4,
           instruction: "Enter Person In Charge Details",
           image: {
-            src: "/public/images/2_general maintenance/4_setup_company_profile.png",
+            src: "/images/2_general maintenance/4_setup_company_profile.png",
             alt: "Fill in Person In Charge details under Other tab",
           },
           subNotes: [
@@ -144,7 +144,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open Work Table Settings",
           image: {
-            src: "/public/images/2_general maintenance/5_maintain_work_table.png",
+            src: "/images/2_general maintenance/5_maintain_work_table.png",
             alt: "Navigate to Setting -> Work Table",
           },
           subNotes: [
@@ -155,7 +155,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Select a Work Table to Edit",
           image: {
-            src: "/public/images/2_general maintenance/6_maintain_work_table.png",
+            src: "/images/2_general maintenance/6_maintain_work_table.png",
             alt: "Select default Work Table WT01",
           },
           subNotes: [
@@ -166,7 +166,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 3,
           instruction: "Configure Working Days and Rate Formulas",
           image: {
-            src: "/public/images/2_general maintenance/7_maintain_work_table.png",
+            src: "/images/2_general maintenance/7_maintain_work_table.png",
             alt: "Edit Work Table working days and rate formulas",
           },
           subNotes: [
@@ -206,7 +206,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open Payment Table",
           image: {
-            src: "/public/images/2_general maintenance/9_maintain_payment_table.png",
+            src: "/images/2_general maintenance/9_maintain_payment_table.png",
             alt: "Navigate to Setting -> Payment Table",
           },
           subNotes: [
@@ -217,7 +217,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Review CPF, SDL, and Taxable Contributions",
           image: {
-            src: "/public/images/2_general maintenance/10_maintain_payment_table.png",
+            src: "/images/2_general maintenance/10_maintain_payment_table.png",
             alt: "Payment Table CPF, SDL, and Taxable checkboxes",
           },
           subNotes: [
@@ -239,7 +239,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open CPF Table",
           image: {
-            src: "/public/images/2_general maintenance/11_maintain_CPF_table.png",
+            src: "/images/2_general maintenance/11_maintain_CPF_table.png",
             alt: "Navigate to Setting -> Statutory Setting -> 1. CPF Table",
           },
           subNotes: [
@@ -250,7 +250,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "View CPF Contribution Categories and Ceilings",
           image: {
-            src: "/public/images/2_general maintenance/12_maintain_CPF_table.png",
+            src: "/images/2_general maintenance/12_maintain_CPF_table.png",
             alt: "CPF Table categories and wage ceilings",
           },
           subNotes: [
@@ -272,7 +272,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open Bank Maintenance",
           image: {
-            src: "/public/images/2_general maintenance/13_bank_details.png",
+            src: "/images/2_general maintenance/13_bank_details.png",
             alt: "Navigate to Setting -> Bank",
           },
           subNotes: [
@@ -283,7 +283,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Click Add to Create a Bank Record",
           image: {
-            src: "/public/images/2_general maintenance/14_bank_details.png",
+            src: "/images/2_general maintenance/14_bank_details.png",
             alt: "Click Add button in Bank listing window",
           },
           subNotes: [
@@ -294,7 +294,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 3,
           instruction: "Enter Bank Details and APS Settings",
           image: {
-            src: "/public/images/2_general maintenance/15_bank_details.png",
+            src: "/images/2_general maintenance/15_bank_details.png",
             alt: "Fill in company bank details and APS settings",
           },
           subNotes: [
@@ -334,7 +334,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open Organisation Setting",
           image: {
-            src: "/public/images/2_general maintenance/16_maintain_statutory_setting.png",
+            src: "/images/2_general maintenance/16_maintain_statutory_setting.png",
             alt: "Fill in Employer File No and Person in Charge under General tab",
           },
           subNotes: [
@@ -359,7 +359,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           instruction:
             "Configure APS Settings for Income Tax / Statutory Submissions",
           image: {
-            src: "/public/images/2_general maintenance/17_maintain_statutory_setting.png",
+            src: "/images/2_general maintenance/17_maintain_statutory_setting.png",
             alt: "Fill in Originator Name and IDs under APS tab",
           },
           subNotes: [
@@ -398,7 +398,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open Allowance Maintenance",
           image: {
-            src: "/public/images/2_general maintenance/18_maintain_allowance.png",
+            src: "/images/2_general maintenance/18_maintain_allowance.png",
             alt: "Navigate to Employee -> Allowance",
           },
           subNotes: [
@@ -409,7 +409,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Add a New Allowance Type",
           image: {
-            src: "/public/images/2_general maintenance/19_maintain_allowance.png",
+            src: "/images/2_general maintenance/19_maintain_allowance.png",
             alt: "Configure new allowance CPF, SDL, Taxable, and OT options",
           },
           subNotes: [
@@ -447,7 +447,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 3,
           instruction: "Map Special Type and IR8A Form Row",
           image: {
-            src: "/public/images/2_general maintenance/20_maintain_allowance.png",
+            src: "/images/2_general maintenance/20_maintain_allowance.png",
             alt: "Map Special Type and IR8A Form Row No on Edit Allowance screen",
           },
           subNotes: [
@@ -477,7 +477,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open Deduction Maintenance",
           image: {
-            src: "/public/images/2_general maintenance/21_maintain_deduction.png",
+            src: "/images/2_general maintenance/21_maintain_deduction.png",
             alt: "Navigate to Employee -> Deduction",
           },
           subNotes: [
@@ -488,7 +488,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Add and Configure a Deduction Item",
           image: {
-            src: "/public/images/2_general maintenance/22_maintain_deduction.png",
+            src: "/images/2_general maintenance/22_maintain_deduction.png",
             alt: "Configure Add New Deduction fields and checkboxes",
           },
           subNotes: [
@@ -523,7 +523,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open Overtime Maintenance",
           image: {
-            src: "/public/images/2_general maintenance/23_maintain_overtime.png",
+            src: "/images/2_general maintenance/23_maintain_overtime.png",
             alt: "Navigate to Employee -> Overtime",
           },
           subNotes: [
@@ -534,7 +534,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Select an Overtime Table to Edit",
           image: {
-            src: "/public/images/2_general maintenance/24_maintain_overtime.png",
+            src: "/images/2_general maintenance/24_maintain_overtime.png",
             alt: "Select Overtime table OT01, OT01D, or OT01H",
           },
           subNotes: [
@@ -561,7 +561,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 3,
           instruction: "Configure Rounding Method and Statutory Flags",
           image: {
-            src: "/public/images/2_general maintenance/25_maintain_overtime.png",
+            src: "/images/2_general maintenance/25_maintain_overtime.png",
             alt: "Configure Round Method, Smallest Unit, and CPF/SDL/Taxable flags",
           },
           subNotes: [
@@ -596,7 +596,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Review the System Default Leave Table",
           image: {
-            src: "/public/images/2_general maintenance/26_maintain_leave_table.png",
+            src: "/images/2_general maintenance/26_maintain_leave_table.png",
             alt: "Edit default Leave Table L1 showing Annual and Medical Leave tiers",
           },
           subNotes: [
@@ -608,7 +608,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Create Additional Leave Tables (Optional)",
           image: {
-            src: "/public/images/2_general maintenance/27_maintain_leave_table.png",
+            src: "/images/2_general maintenance/27_maintain_leave_table.png",
             alt: "Add a new custom Leave Table for different departments or staff grades",
           },
           subNotes: [
@@ -628,11 +628,11 @@ export const generalMaintenanceChapter: GuideChapter = {
           instruction: "Maintain Nationality Codes",
           images: [
             {
-              src: "/public/images/2_general maintenance/28_maintain_miscellaneous_nationality.png",
+              src: "/images/2_general maintenance/28_maintain_miscellaneous_nationality.png",
               alt: "Navigate to Employee -> Miscellaneous -> Nationality",
             },
             {
-              src: "/public/images/2_general maintenance/29_maintain_miscellaneous_nationality.png",
+              src: "/images/2_general maintenance/29_maintain_miscellaneous_nationality.png",
               alt: "Nationality listing with IRAS Special Codes",
             },
           ],
@@ -645,11 +645,11 @@ export const generalMaintenanceChapter: GuideChapter = {
           instruction: "Maintain Race Codes",
           images: [
             {
-              src: "/public/images/2_general maintenance/30_maintain_miscellaneous_race.png",
+              src: "/images/2_general maintenance/30_maintain_miscellaneous_race.png",
               alt: "Navigate to Employee -> Miscellaneous -> Race",
             },
             {
-              src: "/public/images/2_general maintenance/31_maintain_miscellaneous_race.png.png",
+              src: "/images/2_general maintenance/31_maintain_miscellaneous_race.png",
               alt: "System default Race table",
             },
           ],
@@ -662,11 +662,11 @@ export const generalMaintenanceChapter: GuideChapter = {
           instruction: "Maintain Company Departments",
           images: [
             {
-              src: "/public/images/2_general maintenance/32_maintain_miscellaneous_dept.png",
+              src: "/images/2_general maintenance/32_maintain_miscellaneous_dept.png",
               alt: "Navigate to Employee -> Miscellaneous -> Department",
             },
             {
-              src: "/public/images/2_general maintenance/33_maintain_miscellaneous_dept.png",
+              src: "/images/2_general maintenance/33_maintain_miscellaneous_dept.png",
               alt: "Department listing window",
             },
           ],
@@ -679,11 +679,11 @@ export const generalMaintenanceChapter: GuideChapter = {
           instruction: "Generate Annual Public Holidays",
           images: [
             {
-              src: "/public/images/2_general maintenance/34_maintain_miscellaneous_holiday.png",
+              src: "/images/2_general maintenance/34_maintain_miscellaneous_holiday.png",
               alt: "Navigate to Employee -> Miscellaneous -> Holiday",
             },
             {
-              src: "/public/images/2_general maintenance/35_maintain_miscellaneous_holiday.png",
+              src: "/images/2_general maintenance/35_maintain_miscellaneous_holiday.png",
               alt: "Holiday table with Generate button",
             },
           ],
@@ -707,11 +707,11 @@ export const generalMaintenanceChapter: GuideChapter = {
           instruction: "Open Employee Maintenance and Click Add",
           images: [
             {
-              src: "/public/images/2_general maintenance/36_maintain_employee_profile.png",
+              src: "/images/2_general maintenance/36_maintain_employee_profile.png",
               alt: "Navigate to Employee -> Employee Maintenance",
             },
             {
-              src: "/public/images/2_general maintenance/37_maintain_employee_profile.png",
+              src: "/images/2_general maintenance/37_maintain_employee_profile.png",
               alt: "Click Add in Employee Maintenance window",
             },
           ],
@@ -723,7 +723,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Complete the General Tab",
           image: {
-            src: "/public/images/2_general maintenance/38_maintain_employee_profile_general.png",
+            src: "/images/2_general maintenance/38_maintain_employee_profile_general.png",
             alt: "Fill in employee General tab personal details",
           },
           subNotes: [
@@ -746,7 +746,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 3,
           instruction: "Complete the Employment Tab",
           image: {
-            src: "/public/images/2_general maintenance/39_maintain_employee_profile_employment.png",
+            src: "/images/2_general maintenance/39_maintain_employee_profile_employment.png",
             alt: "Fill in employee Employment tab salary and status details",
           },
           subNotes: [
@@ -780,11 +780,11 @@ export const generalMaintenanceChapter: GuideChapter = {
           instruction: "Configure Statutory Accounts & Tables",
           images: [
             {
-              src: "/public/images/2_general maintenance/40_maintain_employee_profile_statutory_accounts.png",
+              src: "/images/2_general maintenance/40_maintain_employee_profile_statutory_accounts.png",
               alt: "Configure CPF Table, Work Table, Leave Table, and Overtime Table",
             },
             {
-              src: "/public/images/2_general maintenance/41_maintain_employee_profile_setting.png",
+              src: "/images/2_general maintenance/41_maintain_employee_profile_setting.png",
               alt: "Configure Employer Bank, Employee Bank, Branch Code, and Account No",
             },
           ],
@@ -823,7 +823,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 5,
           instruction: "Assign Fixed Allowances & Deductions and Save",
           image: {
-            src: "/public/images/2_general maintenance/42_maintain_employee_profile_allowance_&_deduction.png",
+            src: "/images/2_general maintenance/42_maintain_employee_profile_allowance_&_deduction.png",
             alt: "Assign recurring allowances and deductions under Allowance & Deduction tab",
           },
           subNotes: [
@@ -841,7 +841,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open Leave B/F To This Year",
           image: {
-            src: "/public/images/2_general maintenance/43_maintain_B:F_leave.png",
+            src: "/images/2_general maintenance/43_maintain_BF_leave.png",
             alt: "Navigate to Employee -> Leave -> Leave b/f to This Year",
           },
           subNotes: [
@@ -852,7 +852,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Enter Brought-Forward Leave Balances",
           image: {
-            src: "/public/images/2_general maintenance/44_maintain_B:F_leave.png",
+            src: "/images/2_general maintenance/44_maintain_BF_leave.png",
             alt: "Enter carried-forward Annual Leave balances and save",
           },
           subNotes: [
@@ -875,11 +875,11 @@ export const generalMaintenanceChapter: GuideChapter = {
           instruction: "Open Leave Update",
           images: [
             {
-              src: "/public/images/2_general maintenance/45_process_leave_update.png",
+              src: "/images/2_general maintenance/45_process_leave_update.png",
               alt: "Navigate to Employee -> Leave -> Leave Update",
             },
             {
-              src: "/public/images/2_general maintenance/46_process_leave_update.png",
+              src: "/images/2_general maintenance/46_process_leave_update.png",
               alt: "Leave Update window checklist",
             },
           ],
@@ -892,7 +892,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Generate Annual and Medical Leave Entitlements",
           image: {
-            src: "/public/images/2_general maintenance/47_process_leave_update.png",
+            src: "/images/2_general maintenance/47_process_leave_update.png",
             alt: "Tick Annual Leave Entitle and Medical Leave Entitle and click OK",
           },
           subNotes: [

@@ -16,11 +16,11 @@ export const getStartedChapter: GuideChapter = {
           instruction: "Open Control Panel",
           images: [
             {
-              src: "/public/images/1_get started/1_control_panel.png",
+              src: "/images/1_get started/1_control_panel.png",
               alt: "Open Control Panel",
             },
             {
-              src: "/public/images/1_get started/2_control_panel.png",
+              src: "/images/1_get started/2_control_panel.png",
               alt: "Open Programs and Features",
             },
           ],
@@ -32,7 +32,7 @@ export const getStartedChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Open Windows features on or off",
           image: {
-            src: "/public/images/1_get started/3_control_panel.png",
+            src: "/images/1_get started/3_control_panel.png",
             alt: "Open Windows features on or off",
           },
           subNotes: [
@@ -51,11 +51,11 @@ export const getStartedChapter: GuideChapter = {
           },
           images: [
             {
-              src: "/public/images/1_get started/4_.NET_Framework.png",
+              src: "/images/1_get started/4_.NET_Framework.png",
               alt: "Enable .NET Framework 3.5",
             },
             {
-              src: "/public/images/1_get started/5_.NET_Framework.png",
+              src: "/images/1_get started/5_.NET_Framework.png",
               alt: "Complete .NET Framework 3.5 update",
             },
           ],
@@ -74,7 +74,7 @@ export const getStartedChapter: GuideChapter = {
             "Click *Install SQL Server* from the available setup options.",
           ],
           image: {
-            src: "/public/images/1_get started/6_setup_SQL_server.png",
+            src: "/images/1_get started/6_setup_SQL_server.png",
             alt: "Click Install SQL Server from the available setup options",
           },
         },
@@ -83,7 +83,7 @@ export const getStartedChapter: GuideChapter = {
           instruction: "Install SQL Server 2005",
           subNotes: ["Select *SQL2005* to begin the SQL Server installation."],
           image: {
-            src: "/public/images/1_get started/7_dl_SQL_server.png",
+            src: "/images/1_get started/7_dl_SQL_server.png",
             alt: "Select SQL2005 to begin the SQL Server installation",
           },
         },
@@ -94,7 +94,7 @@ export const getStartedChapter: GuideChapter = {
             "When the confirmation message appears, click *Yes* to continue.",
           ],
           image: {
-            src: "/public/images/1_get started/8_dl_SQL_server.png",
+            src: "/images/1_get started/8_dl_SQL_server.png",
             alt: "Click Yes to confirm SQL Server installation",
           },
         },
@@ -105,7 +105,7 @@ export const getStartedChapter: GuideChapter = {
             "Windows may display a Program Compatibility Assistant message. Click *Cancel* to close the message and allow the MILLION installation process to continue.",
           ],
           image: {
-            src: "/public/images/1_get started/9_dl_SQL_server.png",
+            src: "/images/1_get started/9_dl_SQL_server.png",
             alt: "Click Cancel on the Program Compatibility Assistant message",
           },
         },
@@ -118,11 +118,11 @@ export const getStartedChapter: GuideChapter = {
           ],
           images: [
             {
-              src: "/public/images/1_get started/10_dl_SQL_server.png",
+              src: "/images/1_get started/10_dl_SQL_server.png",
               alt: "Wait for SQL Server installation download to finish",
             },
             {
-              src: "/public/images/1_get started/11_dl_SQL_server.png",
+              src: "/images/1_get started/11_dl_SQL_server.png",
               alt: "Click OK when Install complete message appears",
             },
           ],
@@ -144,7 +144,7 @@ export const getStartedChapter: GuideChapter = {
               "Database names must not contain symbols or spaces. It is recommended to use a short form of the company name.",
           },
           image: {
-            src: "/public/images/1_get started/12_setup_company_database.png",
+            src: "/images/1_get started/12_setup_company_database.png",
             alt: "Enter Company Name and Database Name",
           },
         },
@@ -156,7 +156,7 @@ export const getStartedChapter: GuideChapter = {
             "Select *ML001* as the Server Name and click *OK* to continue.",
           ],
           image: {
-            src: "/public/images/1_get started/13_select_SQL_instance.png",
+            src: "/images/1_get started/13_select_SQL_instance.png",
             alt: "Select ML001 SQL Server instance",
           },
         },
@@ -167,7 +167,7 @@ export const getStartedChapter: GuideChapter = {
             "Select the company that was just added and press *Enter* to log in.",
           ],
           image: {
-            src: "/public/images/1_get started/14_done_create_company.png",
+            src: "/images/1_get started/14_done_create_company.png",
             alt: "Select the newly added company and press Enter",
           },
         },
@@ -178,7 +178,7 @@ export const getStartedChapter: GuideChapter = {
             "For the first-time login, select *Create a new database*.",
           ],
           image: {
-            src: "/public/images/1_get started/15_create_database.png",
+            src: "/images/1_get started/15_create_database.png",
             alt: "Select Create a new database",
           },
         },
@@ -188,11 +188,11 @@ export const getStartedChapter: GuideChapter = {
           subNotes: ["Select *SGD* as the default currency and click *OK*."],
           images: [
             {
-              src: "/public/images/1_get started/16_set_currency.png",
+              src: "/images/1_get started/16_set_currency.png",
               alt: "Select SGD as the default currency",
             },
             {
-              src: "/public/images/1_get started/17_done_create_database.png",
+              src: "/images/1_get started/17_done_create_database.png",
               alt: "Database creation complete",
             },
           ],
@@ -204,7 +204,7 @@ export const getStartedChapter: GuideChapter = {
             "Select *admin* as the *User ID* and enter *admin* as the default password to log in.",
           ],
           image: {
-            src: "/public/images/1_get started/18_login.png",
+            src: "/images/1_get started/18_login.png",
             alt: "Log in with default User ID and password admin",
           },
         },

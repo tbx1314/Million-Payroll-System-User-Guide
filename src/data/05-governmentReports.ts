@@ -15,11 +15,11 @@ export const governmentReportsChapter: GuideChapter = {
           instruction: "Open CPF 91 Payment Advice and Set Filters",
           images: [
             {
-              src: "/public/images/5_government reports/1_cpf_report.png",
+              src: "/images/5_government reports/1_cpf_report.png",
               alt: "Navigate to Reports -> Government Reports -> CPF 91 Payment Advice",
             },
             {
-              src: "/public/images/5_government reports/2_cpf_report.png",
+              src: "/images/5_government reports/2_cpf_report.png",
               alt: "Configure payroll month and filter options for CPF 91 Payment Advice",
             },
           ],
@@ -32,7 +32,7 @@ export const governmentReportsChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Preview CPF 91 Payment Advice Report",
           image: {
-            src: "/public/images/5_government reports/3_cpf_report.png",
+            src: "/images/5_government reports/3_cpf_report.png",
             alt: "Preview CPF 91 Payment Advice report breakdown",
           },
           subNotes: [
@@ -50,7 +50,7 @@ export const governmentReportsChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open CPF E-Submission",
           image: {
-            src: "/public/images/5_government reports/4_cpf_e_submission.png",
+            src: "/images/5_government reports/4_cpf_e_submission.png",
             alt: "Navigate to Reports -> Government Reports -> E-Submission",
           },
           subNotes: [
@@ -61,7 +61,7 @@ export const governmentReportsChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Configure Submission File Settings and Generate",
           image: {
-            src: "/public/images/5_government reports/5_cpf_e_submission.png",
+            src: "/images/5_government reports/5_cpf_e_submission.png",
             alt: "Configure CPF E-Submission file format, payroll month, and export path",
           },
           subNotes: [
@@ -101,7 +101,7 @@ export const governmentReportsChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open Skills Development Levy (SDL) Report",
           image: {
-            src: "/public/images/5_government reports/6_sdl_report.png",
+            src: "/images/5_government reports/6_sdl_report.png",
             alt: "Navigate to Reports -> Government Reports -> Skills Development Levy (SDL)",
           },
           subNotes: [
@@ -112,7 +112,7 @@ export const governmentReportsChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Select Month and Preview SDL Contribution Breakdown",
           image: {
-            src: "/public/images/5_government reports/7_sdl_report.png",
+            src: "/images/5_government reports/7_sdl_report.png",
             alt: "Configure filters and preview Skills Development Levy report",
           },
           subNotes: [
@@ -130,7 +130,7 @@ export const governmentReportsChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open IR8A Form and Generate Annual Income Data",
           image: {
-            src: "/public/images/5_government reports/8_IR8A_report.png",
+            src: "/images/5_government reports/8_IR8A_report.png",
             alt: "Navigate to Reports -> Government Reports -> IR8A Form",
           },
           subNotes: [
@@ -143,11 +143,11 @@ export const governmentReportsChapter: GuideChapter = {
           instruction: "Review and Edit Employee IR8A Details",
           images: [
             {
-              src: "/public/images/5_government reports/9_edit_IR8A_report.png",
+              src: "/images/5_government reports/9_edit_IR8A_report.png",
               alt: "Select employee record to edit IR8A figures",
             },
             {
-              src: "/public/images/5_government reports/10_edit_IR8A_report.png",
+              src: "/images/5_government reports/10_edit_IR8A_report.png",
               alt: "Edit IR8A income, allowances, deductions, and declaration fields",
             },
           ],
@@ -177,11 +177,11 @@ export const governmentReportsChapter: GuideChapter = {
           instruction: "Print and Preview Individual IR8A Forms",
           images: [
             {
-              src: "/public/images/5_government reports/11_print_IR8A_report.png",
+              src: "/images/5_government reports/11_print_IR8A_report.png",
               alt: "Select employee range and print options for IR8A Form",
             },
             {
-              src: "/public/images/5_government reports/12_print_IR8A_report.png",
+              src: "/images/5_government reports/12_print_IR8A_report.png",
               alt: "Preview official Form IR8A layout",
             },
           ],
@@ -201,11 +201,11 @@ export const governmentReportsChapter: GuideChapter = {
           instruction: "Choose Submission Method (APEX or AIS File Export)",
           images: [
             {
-              src: "/public/images/5_government reports/13_IR8A_submission_APEX.png",
+              src: "/images/5_government reports/13_IR8A_submission_APEX.png",
               alt: "IR8A direct submission via IRAS APEX",
             },
             {
-              src: "/public/images/5_government reports/14_IR8A_submission_AIS.png",
+              src: "/images/5_government reports/14_IR8A_submission_AIS.png",
               alt: "IR8A submission file generation for IRAS Auto-Inclusion Scheme (AIS)",
             },
           ],
@@ -231,15 +231,15 @@ export const governmentReportsChapter: GuideChapter = {
           instruction: "Export the AIS File and Access IRAS myTax Portal",
           images: [
             {
-              src: "/public/images/5_government reports/15_AIS_step.png",
+              src: "/images/5_government reports/15_AIS_step.png",
               alt: "AIS submission export step 1",
             },
             {
-              src: "/public/images/5_government reports/16_AIS_step.png",
+              src: "/images/5_government reports/16_AIS_step.png",
               alt: "AIS submission export step 2",
             },
             {
-              src: "/public/images/5_government reports/17_AIS_step.png",
+              src: "/images/5_government reports/17_AIS_step.png",
               alt: "AIS submission portal login step 3",
             },
           ],
@@ -253,15 +253,15 @@ export const governmentReportsChapter: GuideChapter = {
           instruction: "Upload and Validate the Generated AIS File",
           images: [
             {
-              src: "/public/images/5_government reports/18_AIS_step.png",
+              src: "/images/5_government reports/18_AIS_step.png",
               alt: "Select AIS file upload option on IRAS portal",
             },
             {
-              src: "/public/images/5_government reports/19_AIS_step.png",
+              src: "/images/5_government reports/19_AIS_step.png",
               alt: "Browse and attach exported IR8A AIS file",
             },
             {
-              src: "/public/images/5_government reports/20_AIS_step.png",
+              src: "/images/5_government reports/20_AIS_step.png",
               alt: "Validate uploaded AIS employment income records",
             },
           ],
@@ -275,19 +275,19 @@ export const governmentReportsChapter: GuideChapter = {
           instruction: "Confirm Totals and Complete IRAS AIS Submission",
           images: [
             {
-              src: "/public/images/5_government reports/21_AIS_step.png",
+              src: "/images/5_government reports/21_AIS_step.png",
               alt: "Review AIS summary headcount and total income figures",
             },
             {
-              src: "/public/images/5_government reports/22_AIS_step.png",
+              src: "/images/5_government reports/22_AIS_step.png",
               alt: "Confirm employer declaration for AIS submission",
             },
             {
-              src: "/public/images/5_government reports/23_AIS_step.png",
+              src: "/images/5_government reports/23_AIS_step.png",
               alt: "Submit employment income records to IRAS",
             },
             {
-              src: "/public/images/5_government reports/24_AIS_step.png",
+              src: "/images/5_government reports/24_AIS_step.png",
               alt: "Save IRAS AIS submission acknowledgement receipt",
             },
           ],

@@ -15,15 +15,15 @@ export const appendixChapter: GuideChapter = {
           instruction: "Method 1: Batch Salary Increment via Employee Menu",
           images: [
             {
-              src: "/public/images/6_appendix/1_salary_increment_method_1.png",
+              src: "/images/6_appendix/1_salary_increment_method_1.png",
               alt: "Navigate to Employee -> Salary Increment",
             },
             {
-              src: "/public/images/6_appendix/2_salary_increment_method_1.png",
+              src: "/images/6_appendix/2_salary_increment_method_1.png",
               alt: "Add salary increment batch and enter new basic rate or increment percentage",
             },
             {
-              src: "/public/images/6_appendix/3_view_salary_increment_method_1.png",
+              src: "/images/6_appendix/3_view_salary_increment_method_1.png",
               alt: "Verify updated employee basic pay after batch salary increment",
             },
           ],
@@ -38,15 +38,15 @@ export const appendixChapter: GuideChapter = {
             "Method 2: Update Salary Directly in Employee Maintenance",
           images: [
             {
-              src: "/public/images/6_appendix/4_view_salary_increment_method_2.png",
+              src: "/images/6_appendix/4_view_salary_increment_method_2.png",
               alt: "Open Employee Maintenance and select employee to edit",
             },
             {
-              src: "/public/images/6_appendix/5_salary_increment_method_2.png",
+              src: "/images/6_appendix/5_salary_increment_method_2.png",
               alt: "Update Basic Rate under Employment tab",
             },
             {
-              src: "/public/images/6_appendix/6_salary_increment_method_2.png",
+              src: "/images/6_appendix/6_salary_increment_method_2.png",
               alt: "Confirm and save updated basic salary in Employee Maintenance",
             },
           ],
@@ -67,11 +67,11 @@ export const appendixChapter: GuideChapter = {
           instruction: "Open Employee Leave Record",
           images: [
             {
-              src: "/public/images/6_appendix/7_maintain_employee_leave_record.png",
+              src: "/images/6_appendix/7_maintain_employee_leave_record.png",
               alt: "Navigate to Employee -> Leave -> Employee Leave Record",
             },
             {
-              src: "/public/images/6_appendix/8_maintain_employee_leave_record.png",
+              src: "/images/6_appendix/8_maintain_employee_leave_record.png",
               alt: "Select employee to view annual and medical leave summary",
             },
           ],
@@ -84,7 +84,7 @@ export const appendixChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Add or Adjust Employee Leave Entries",
           image: {
-            src: "/public/images/6_appendix/9_maintain_employee_leave_record.png",
+            src: "/images/6_appendix/9_maintain_employee_leave_record.png",
             alt: "Record or edit leave taken dates and day counts",
           },
           subNotes: [
@@ -103,11 +103,11 @@ export const appendixChapter: GuideChapter = {
           instruction: "Open Employee Loan Maintenance",
           images: [
             {
-              src: "/public/images/6_appendix/10_maintain_loan.png",
+              src: "/images/6_appendix/10_maintain_loan.png",
               alt: "Navigate to Employee -> Loan -> Loan",
             },
             {
-              src: "/public/images/6_appendix/11_maintain_loan.png",
+              src: "/images/6_appendix/11_maintain_loan.png",
               alt: "Employee Loan listing window",
             },
           ],
@@ -120,11 +120,11 @@ export const appendixChapter: GuideChapter = {
           instruction: "Configure Loan Amount and Monthly Repayment Schedule",
           images: [
             {
-              src: "/public/images/6_appendix/12_add_new_loan.png",
+              src: "/images/6_appendix/12_add_new_loan.png",
               alt: "Enter loan amount, monthly installment, and repayment period",
             },
             {
-              src: "/public/images/6_appendix/13_update_new_loan.png",
+              src: "/images/6_appendix/13_update_new_loan.png",
               alt: "Save and activate loan auto-deduction schedule",
             },
           ],
@@ -155,7 +155,7 @@ export const appendixChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open Employee Profile for Resigned / Terminated Staff",
           image: {
-            src: "/public/images/6_appendix/14_terminate_staff.png",
+            src: "/images/6_appendix/14_terminate_staff.png",
             alt: "Select resigned employee in Employee Maintenance",
           },
           subNotes: [
@@ -166,7 +166,7 @@ export const appendixChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Set Status to Non-Active and Enter Date Resigned",
           image: {
-            src: "/public/images/6_appendix/15_terminate_staff.png",
+            src: "/images/6_appendix/15_terminate_staff.png",
             alt: "Set Status to Non-Active and enter Date Resigned under Employment tab",
           },
           subNotes: [
@@ -188,7 +188,7 @@ export const appendixChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open Backup Database",
           image: {
-            src: "/public/images/6_appendix/16_backup_db.png",
+            src: "/images/6_appendix/16_backup_db.png",
             alt: "Navigate to System -> Backup Database",
           },
           subNotes: [
@@ -200,11 +200,11 @@ export const appendixChapter: GuideChapter = {
           instruction: "Select Backup Destination and Run Backup",
           images: [
             {
-              src: "/public/images/6_appendix/17_backup_db.png",
+              src: "/images/6_appendix/17_backup_db.png",
               alt: "Choose backup folder path and file name",
             },
             {
-              src: "/public/images/6_appendix/18_backup_db.png",
+              src: "/images/6_appendix/18_backup_db.png",
               alt: "Backup database completed confirmation message",
             },
           ],
@@ -229,11 +229,11 @@ export const appendixChapter: GuideChapter = {
           instruction: "Open Year End Closing",
           images: [
             {
-              src: "/public/images/6_appendix/19_year_end_closing.png",
+              src: "/images/6_appendix/19_year_end_closing.png",
               alt: "Navigate to System -> Administrative Tools -> Year End Closing",
             },
             {
-              src: "/public/images/6_appendix/20_year_end_closing.png",
+              src: "/images/6_appendix/20_year_end_closing.png",
               alt: "Year End Closing confirmation prompt",
             },
           ],
@@ -247,15 +247,15 @@ export const appendixChapter: GuideChapter = {
           instruction: "Carry Forward Leave Balances and Advance Payroll Year",
           images: [
             {
-              src: "/public/images/6_appendix/21_year_end_closing.png",
+              src: "/images/6_appendix/21_year_end_closing.png",
               alt: "Configure Year End Closing leave carry-forward and new payroll year options",
             },
             {
-              src: "/public/images/6_appendix/22_year_end_closing.png",
+              src: "/images/6_appendix/22_year_end_closing.png",
               alt: "Execute Year End Closing process",
             },
             {
-              src: "/public/images/6_appendix/23_year_end_closing.png",
+              src: "/images/6_appendix/23_year_end_closing.png",
               alt: "Year End Closing completed successfully",
             },
           ],
