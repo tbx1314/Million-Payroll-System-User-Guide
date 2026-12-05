@@ -46,9 +46,8 @@ export const getStartedChapter: GuideChapter = {
             "Locate and expand .NET Framework 3.5 (includes .NET 2.0 and 3.0), enable the checkbox and click OK. Windows will complete the required update.",
           ],
           callout: {
-            title:
+            content:
               "This step can be skipped if .NET Framework 3.5 is already enabled.",
-            content: "",
           },
           images: [
             {
@@ -145,9 +144,8 @@ export const getStartedChapter: GuideChapter = {
             "Enter the Company Name and Database Name. Leave the default values for Group, SQL Version and Password Option unchanged.",
           ],
           callout: {
-            title:
+            content:
               "Database names must not contain symbols or spaces. It's suggested to put short form of company name",
-            content: "",
           },
           images: [
             {

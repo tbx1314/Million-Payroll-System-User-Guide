@@ -2,11 +2,19 @@ import { useEffect, useRef, useState } from "react";
 import type { GuideChapter } from "@/types/guide";
 
 interface ChapterNavPickerProps {
+  /** Ordered list of all guide chapters */
   chapters: GuideChapter[];
+  /** Currently active chapter ID */
   activeChapterId: string;
+  /** Callback fired when the user clicks a chapter button */
   onSelectChapter: (chapter: GuideChapter) => void;
 }
 
+/**
+ * Horizontal infinite-loop chapter selector for the top navbar.
+ * Renders three concatenated copies of the chapter list so users can scroll
+ * endlessly in either direction while keeping the selected chapter centered.
+ */
 export function ChapterNavPicker({
   chapters,
   activeChapterId,
@@ -14,11 +22,12 @@ export function ChapterNavPicker({
 }: ChapterNavPickerProps) {
   const containerRef = useRef<HTMLElement>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  // Prevents scroll listeners from fighting programmatic smooth scrolls
   const isClickScrollingRef = useRef(false);
   const scrollTimerRef = useRef<number | null>(null);
   const count = chapters.length;
 
-  // 3 copies act as a seamless buffer; onScroll wraps infinitely across them
+  // Triple the chapter list to create a seamless left/right wrap buffer
   const loopedChapters = [...chapters, ...chapters, ...chapters];
 
   const activeChapterIdx = Math.max(
@@ -26,12 +35,13 @@ export function ChapterNavPicker({
     chapters.findIndex((c) => c.id === activeChapterId),
   );
 
+  // Track the active button index inside the 3x buffer (starts in the middle set)
   const [visualIndex, setVisualIndex] = useState<number>(
     count + activeChapterIdx,
   );
   const [prevChapterId, setPrevChapterId] = useState<string>(activeChapterId);
 
-  // Sync visualIndex during render when activeChapterId changes externally (e.g. from Search)
+  // Sync `visualIndex` during render when `activeChapterId` changes externally (e.g. from Search)
   if (activeChapterId !== prevChapterId) {
     setPrevChapterId(activeChapterId);
     if (loopedChapters[visualIndex]?.id !== activeChapterId) {
@@ -39,6 +49,7 @@ export function ChapterNavPicker({
     }
   }
 
+  /** Calculates the `scrollLeft` offset needed to center the button at `index` */
   const getCenteredScrollLeft = (index: number) => {
     const container = containerRef.current;
     const el = itemRefs.current[index];
@@ -46,7 +57,7 @@ export function ChapterNavPicker({
     return el.offsetLeft - container.clientWidth / 2 + el.clientWidth / 2;
   };
 
-  // Center active chapter on initial mount
+  // Center the initial active chapter immediately on mount
   useEffect(() => {
     const container = containerRef.current;
     if (container) {
@@ -61,7 +72,7 @@ export function ChapterNavPicker({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Scroll smoothly when activeChapterId changes externally (e.g. from Search)
+  // Smoothly scroll to center the chapter when `activeChapterId` updates externally (e.g. via Search)
   useEffect(() => {
     if (isClickScrollingRef.current) return;
 
@@ -79,7 +90,7 @@ export function ChapterNavPicker({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeChapterId]);
 
-  // Infinite manual scroll wrap
+  // Seamlessly teleport scroll position by one full chapter set when nearing either edge
   const handleScroll = () => {
     if (isClickScrollingRef.current) return;
     const container = containerRef.current;
@@ -88,19 +99,19 @@ export function ChapterNavPicker({
     const singleSetWidth = container.scrollWidth / 3;
     if (singleSetWidth <= 0) return;
 
-    // Scrolled too far left -> jump forward by 1 full set
+    // Scrolled into the first copy -> jump forward by 1 full set into the middle copy
     if (container.scrollLeft < singleSetWidth * 0.4) {
       container.scrollLeft += singleSetWidth;
       setVisualIndex((prev) => (prev < count ? prev + count : prev));
     }
-    // Scrolled too far right -> jump backward by 1 full set
+    // Scrolled into the third copy -> jump backward by 1 full set into the middle copy
     else if (container.scrollLeft > singleSetWidth * 1.6) {
       container.scrollLeft -= singleSetWidth;
       setVisualIndex((prev) => (prev >= count * 2 ? prev - count : prev));
     }
   };
 
-  // Allow vertical mouse wheel to scroll horizontally
+  // Translate vertical mouse-wheel scrolling into horizontal chapter scrolling
   const handleWheel = (e: React.WheelEvent<HTMLElement>) => {
     const container = containerRef.current;
     if (!container) return;
@@ -109,6 +120,7 @@ export function ChapterNavPicker({
     }
   };
 
+  // Center the clicked chapter smoothly, then normalize its index back to the middle copy
   const handleSelect = (chapter: GuideChapter, idx: number) => {
     isClickScrollingRef.current = true;
     setVisualIndex(idx);
@@ -118,7 +130,7 @@ export function ChapterNavPicker({
     });
     onSelectChapter(chapter);
 
-    // Normalize index back into the middle set after smooth scroll finishes
+    // Snap silently to the equivalent middle-set item once the smooth scroll completes
     if (scrollTimerRef.current) window.clearTimeout(scrollTimerRef.current);
     scrollTimerRef.current = window.setTimeout(() => {
       const container = containerRef.current;
@@ -140,6 +152,7 @@ export function ChapterNavPicker({
       onScroll={handleScroll}
       onWheel={handleWheel}
       aria-label="Guide Chapters"
+      // Soft edge fade mask on the left and right ends of the horizontal scroller
       style={{
         maskImage:
           "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",

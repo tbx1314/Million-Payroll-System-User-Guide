@@ -25,31 +25,44 @@ import { useOnOpen } from "@/lib/hooks/use-on-open";
 import { useRowCursor } from "@/lib/hooks/use-row-cursor";
 import { cn } from "@/lib/utils";
 
+/** Spring physics for the shared-element morph between trigger pill and expanded panel */
 const SEARCH_MORPH: Transition = {
   type: "spring",
   duration: 0.58,
   bounce: 0.22,
 };
 
+/** Clip-path reveal transition for the expanded dialog contents */
 const SEARCH_CLIP_TRANSITION: Transition = {
   duration: 0.32,
   ease: EASE_OUT,
 };
 
 export type MorphingSearchItem = {
+  /** Unique identifier passed to `onSelect` */
   id: string;
+  /** Primary result label */
   title: string;
+  /** Secondary context line (e.g., chapter name or menu path) */
   description?: string;
+  /** Extra hidden search terms matched against the user's query */
   keywords?: string[];
+  /** Optional leading icon rendered beside the result */
   icon?: LucideIcon;
 };
 
 export interface MorphingSearchProps {
+  /** Searchable list of items */
   items: MorphingSearchItem[];
+  /** Input and trigger button placeholder text (default: "Search") */
   placeholder?: string;
+  /** Single-key keyboard shortcut to open search when not typing in an input (default: "f") */
   shortcut?: string;
+  /** Controlled open state */
   open?: boolean;
+  /** Callback fired when open state changes */
   onOpenChange?: (open: boolean) => void;
+  /** Callback fired when a user clicks or presses Enter on a result */
   onSelect?: (item: MorphingSearchItem) => void;
 }
 
@@ -59,6 +72,10 @@ type AnchorRect = {
   width: number;
 };
 
+/**
+ * Checks whether keyboard focus is currently inside a form field or editable element
+ * so pressing the shortcut key (e.g., "F") does not hijack normal typing.
+ */
 function isEditableTarget(target: EventTarget | null) {
   if (!(target instanceof HTMLElement)) return false;
   return (
@@ -69,6 +86,10 @@ function isEditableTarget(target: EventTarget | null) {
   );
 }
 
+/**
+ * Expandable command-style search bar that morphs smoothly from its navbar anchor
+ * into a floating results dialog via a shared Framer Motion `layoutId`.
+ */
 export function MorphingSearch({
   items,
   placeholder = "Search",
@@ -86,8 +107,10 @@ export function MorphingSearch({
     width: 288,
   });
 
+  // Support both controlled (`open` prop) and uncontrolled internal state
   const open = controlledOpen ?? internalOpen;
   const controlled = controlledOpen !== undefined;
+
   const reduce = useReducedMotion();
   const uid = useId();
   const anchorRef = useRef<HTMLDivElement>(null);
@@ -97,6 +120,7 @@ export function MorphingSearch({
   const listRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const wasOpenRef = useRef(open);
+
   const transition: Transition = reduce ? { duration: 0 } : SPRING_LAYOUT;
   const morphTransition: Transition = reduce ? { duration: 0 } : SEARCH_MORPH;
 
@@ -108,12 +132,14 @@ export function MorphingSearch({
     [controlled, onOpenChange],
   );
 
+  // Measure the navbar trigger's viewport coordinates so the portaled panel aligns over it
   const measureAnchor = useCallback(() => {
     const rect = anchorRef.current?.getBoundingClientRect();
     if (!rect || rect.width === 0) return;
     setAnchorRect({ top: rect.top, left: rect.left, width: rect.width });
   }, []);
 
+  // Capture current focus, measure trigger position, and open the search dialog
   const openSearch = useCallback(() => {
     measureAnchor();
     previousFocusRef.current =
@@ -123,6 +149,7 @@ export function MorphingSearch({
     setOpen(true);
   }, [measureAnchor, setOpen]);
 
+  // Filter items case-insensitively across title, description, and extra keywords
   const filteredItems = useMemo(() => {
     const needle = query.trim().toLowerCase();
     if (!needle) return items;
@@ -135,6 +162,7 @@ export function MorphingSearch({
     );
   }, [items, query]);
 
+  // Tracks the highlighted result index for ArrowUp / ArrowDown / hover navigation
   const { activeIndex, moveTo, moveActive } = useRowCursor(
     filteredItems,
     query,
@@ -145,9 +173,8 @@ export function MorphingSearch({
     setOpen(false);
   }, [setOpen]);
 
+  // Hydration-safe check before rendering `createPortal(..., document.body)`
   const emptySubscribe = () => () => {};
-
-  // Inside MorphingSearch:
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -158,6 +185,7 @@ export function MorphingSearch({
     setBackgroundScrollLocked(true);
   }
 
+  // Keep anchor coordinates synced on window resize, scroll, or mobile visualViewport changes
   useEffect(() => {
     measureAnchor();
     const anchor = anchorRef.current;
@@ -179,6 +207,7 @@ export function MorphingSearch({
     };
   }, [measureAnchor]);
 
+  // Lock page scrolling while open, while still allowing wheel/touch scroll inside the results list
   useEffect(() => {
     if (!backgroundScrollLocked) return;
 
@@ -205,8 +234,10 @@ export function MorphingSearch({
     };
   }, [backgroundScrollLocked]);
 
+  // Close dialog when Escape is pressed or user clicks outside
   useDismiss(open, closeSearch);
 
+  // Global keyboard shortcut listener (e.g., press "F" to open search)
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
       if (
@@ -229,11 +260,13 @@ export function MorphingSearch({
     return () => window.removeEventListener("keydown", handleShortcut);
   }, [open, openSearch, shortcut]);
 
+  // Reset query and highlighted row whenever the dialog opens
   useOnOpen(open, () => {
     setQuery("");
     moveTo(null);
   });
 
+  // Auto-focus the search input on open, and restore previous focus when closed
   useEffect(() => {
     if (open) {
       const frame = requestAnimationFrame(() => inputRef.current?.focus());
@@ -256,6 +289,7 @@ export function MorphingSearch({
     wasOpenRef.current = open;
   }, [open]);
 
+  // Keep the keyboard-highlighted result scrolled into view
   useEffect(() => {
     if (!open) return;
     listRef.current
@@ -271,6 +305,7 @@ export function MorphingSearch({
     [closeSearch, onSelect],
   );
 
+  // Handle Arrow navigation, Enter selection (ignoring IME composition), and Tab focus trapping
   const handleDialogKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowDown") {
       event.preventDefault();
@@ -285,7 +320,7 @@ export function MorphingSearch({
     }
 
     if (event.key === "Enter") {
-      if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+      if (event.nativeEvent.isComposing) return;
       event.preventDefault();
       const item = filteredItems[activeIndex];
       if (item) selectItem(item);
@@ -311,6 +346,7 @@ export function MorphingSearch({
     }
   };
 
+  // Compute responsive expanded dimensions and clip-path bounds relative to the trigger pill
   const shellLayoutId = `${uid}-shell`;
   const listboxId = `${uid}-results`;
   const panelWidth = mounted
@@ -328,6 +364,7 @@ export function MorphingSearch({
   )}px ${resultsHeight}px 0px round 24px)`;
   const expandedContentClip = "inset(0px 0px 0px 0px round 16px)";
 
+  // Portaled overlay containing backdrop, morphing background shell, and interactive search dialog
   const overlay = mounted
     ? createPortal(
         <div
@@ -345,6 +382,7 @@ export function MorphingSearch({
                 key="morphing-search-overlay"
                 className="fixed left-0 top-0 size-0"
               >
+                {/* Full-screen invisible click-away backdrop */}
                 <button
                   type="button"
                   aria-label="Close search"
@@ -352,6 +390,7 @@ export function MorphingSearch({
                   onClick={closeSearch}
                 />
 
+                {/* Morphing glass background shell sharing `layoutId` with the trigger button */}
                 <motion.div
                   layoutId={shellLayoutId}
                   aria-hidden="true"
@@ -366,6 +405,7 @@ export function MorphingSearch({
                   transition={morphTransition}
                 />
 
+                {/* Expanded Search Modal (input header + scrollable listbox) */}
                 <motion.div
                   ref={dialogRef}
                   role="dialog"
@@ -403,6 +443,7 @@ export function MorphingSearch({
                     width: panelWidth,
                   }}
                 >
+                  {/* Search Input Row */}
                   <div className="flex h-12 items-center gap-2.5 border-b border-border px-3.5">
                     <span className="shrink-0">
                       <Search className="size-4 text-muted-foreground" />
@@ -431,6 +472,7 @@ export function MorphingSearch({
                     </kbd>
                   </div>
 
+                  {/* Filtered Results List */}
                   <motion.div
                     ref={listRef}
                     id={listboxId}
@@ -495,6 +537,7 @@ export function MorphingSearch({
                             onClick={() => selectItem(item)}
                             className="relative flex w-full items-center gap-2.5 rounded-full px-4 py-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
                           >
+                            {/* Sliding active-row highlight pill */}
                             {active ? (
                               <motion.span
                                 layoutId={`${uid}-active-result`}
@@ -535,6 +578,7 @@ export function MorphingSearch({
 
   return (
     <LayoutGroup id={uid}>
+      {/* Navbar Trigger Anchor */}
       <div ref={anchorRef} className="relative h-10 w-72 max-w-full">
         {!open ? (
           <motion.button
@@ -552,6 +596,8 @@ export function MorphingSearch({
             className="flex size-full cursor-text items-center rounded-lg bg-background/20 px-3.5 text-left backdrop-blur-md outline-none [--search-trigger-stroke:var(--color-border)] hover:[--search-trigger-stroke:var(--color-border-strong)] focus-visible:ring-2 focus-visible:ring-ring"
           />
         ) : null}
+
+        {/* Trigger Placeholder & Shortcut Keycap Overlay */}
         <motion.div
           aria-hidden="true"
           initial={false}

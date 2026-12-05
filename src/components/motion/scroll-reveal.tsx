@@ -3,20 +3,26 @@
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { type ReactNode, useRef } from "react";
 import { EASE_OUT } from "@/lib/ease";
+
 export interface ScrollRevealProps {
+  /** Content to reveal when scrolled into view */
   children: ReactNode;
-  /** Slide distance in px before reveal. */
+  /** Vertical slide distance in pixels before settling into place (default: 16) */
   y?: number;
-  /** Enter blur in px (kept ≤ 10 per motion conventions). */
+  /** Starting enter blur in pixels, kept <= 10 for smooth rendering (default: 8) */
   blur?: number;
-  /** Reveal duration in seconds. */
+  /** Reveal transition duration in seconds (default: 0.6) */
   duration?: number;
-  /** Wait before the reveal starts, in seconds. Default: 0 */
+  /** Delay before the reveal starts, in seconds (default: 0) */
   delay?: number;
-  /** Classes merged onto the wrapper element. */
+  /** Classes merged onto the outer motion wrapper element */
   className?: string;
 }
 
+/**
+ * Viewport-triggered wrapper that fades, slides up, and sharpens child content
+ * once it enters the visible screen area.
+ */
 export function ScrollReveal({
   children,
   y = 16,
@@ -27,8 +33,11 @@ export function ScrollReveal({
 }: ScrollRevealProps) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
+
+  // Trigger once when at least 30% of the element enters the viewport
   const inView = useInView(ref, { once: true, amount: 0.3 });
 
+  // Fall back to a simple opacity fade when the user prefers reduced motion
   const hidden = reduce
     ? { opacity: 0 }
     : { opacity: 0, y, filter: `blur(${blur}px)` };

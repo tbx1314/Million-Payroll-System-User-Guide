@@ -1,3 +1,4 @@
+/** Smooth exponential ease-out cubic-bezier curve for entrance reveals and fade transitions */
 export const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 /** Shared-layout glides - pills, indicators and panels morphing between positions. */

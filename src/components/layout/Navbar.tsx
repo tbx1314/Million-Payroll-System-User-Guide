@@ -9,18 +9,27 @@ import {
 import { FileText } from "lucide-react";
 
 interface NavbarProps {
+  /** All guide chapters used to populate the chapter picker and global search index */
   chapters: GuideChapter[];
+  /** Currently selected chapter ID */
   activeChapterId: string;
+  /** Callback fired when the user selects a chapter in the top bar */
   onSelectChapter: (chapter: GuideChapter) => void;
+  /** Callback fired when the user selects a sub-topic from search results */
   onSelectTopic: (topicId: string) => void;
 }
 
+/**
+ * Sticky top navigation bar housing the Rockbell brand logo,
+ * horizontal chapter selector (`ChapterNavPicker`), and command search (`MorphingSearch`).
+ */
 export function Navbar({
   chapters,
   activeChapterId,
   onSelectChapter,
   onSelectTopic,
 }: NavbarProps) {
+  // Flatten all chapters and sub-topics into searchable items (matching title, menu path, and step instructions)
   const searchItems: MorphingSearchItem[] = useMemo(() => {
     return chapters.flatMap((chapter) =>
       chapter.topics.map((topic) => ({
@@ -42,7 +51,7 @@ export function Navbar({
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
-        {/* 1. Company Logo */}
+        {/* 1. Company Brand Logo */}
         <div className="flex h-10 shrink-0 items-center">
           <img
             src={rockbellLogo}
@@ -51,6 +60,7 @@ export function Navbar({
           />
         </div>
 
+        {/* Vertical Divider */}
         <div className="h-5 w-px shrink-0 bg-border" />
 
         {/* 2. Infinite Loop Chapter Picker */}
@@ -62,8 +72,8 @@ export function Navbar({
           />
         </div>
 
-        {/* 3. Morphing Search Bar */}
-        <div className="w-36 shrink-0 sm:w-78">
+        {/* 3. Morphing Command Search Bar */}
+        <div className="w-36 shrink-0 sm:w-72">
           <MorphingSearch
             items={searchItems}
             placeholder="Search guide..."

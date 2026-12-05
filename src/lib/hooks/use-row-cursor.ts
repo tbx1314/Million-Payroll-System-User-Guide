@@ -19,7 +19,7 @@ function indexOfCursor(
 }
 
 /**
- * The highlighted row of a list whose rows can change under it.
+ * Tracks the highlighted row of a dynamic list whose items can change while open.
  *
  * Which row is highlighted is resolved during render, never in a passive
  * effect: a passive effect runs after the commit, so a list that had just
@@ -48,6 +48,7 @@ function indexOfCursor(
  */
 export function useRowCursor(rows: readonly { id: string }[], query: string) {
   const [cursor, setCursor] = useState<RowCursor | null>(null);
+
   // Written after commit, not during render: a render React discards or has not
   // finished still runs the component body, and an event handler that read this
   // in that window would stamp the cursor with a query the committed tree does
@@ -57,22 +58,27 @@ export function useRowCursor(rows: readonly { id: string }[], query: string) {
     latest.current = { rows, query };
   });
 
+  // Resolve the current cursor index during render so ARIA attributes stay in sync
   const cursorRow = indexOfCursor(rows, query, cursor);
+
   // Cleared rather than ignored: React re-runs this render with the cursor
   // already gone, so rows that come back cannot revive a highlight the user has
   // stopped aiming at.
   if (cursor !== null && cursorRow < 0) setCursor(null);
 
+  /** Places the highlight directly on a specific row `id`, or passes `null` to reset */
   const moveTo = useCallback(
     (id: string | null) =>
       setCursor(id === null ? null : { id, query: latest.current.query }),
     [],
   );
 
+  /** Moves the highlight one step up (`-1`) or down (`1`), clamped to list bounds */
   const moveActive = useCallback((direction: 1 | -1) => {
     const { rows: live, query: liveQuery } = latest.current;
     const last = live.length - 1;
     if (last < 0) return;
+
     // Steps from the row the cursor is really on, inside the update, so that
     // two keys landing in one batch move two rows rather than one.
     setCursor((current) => {
@@ -82,5 +88,6 @@ export function useRowCursor(rows: readonly { id: string }[], query: string) {
     });
   }, []);
 
+  // Default to index 0 whenever no explicit cursor is active
   return { activeIndex: cursorRow < 0 ? 0 : cursorRow, moveTo, moveActive };
 }

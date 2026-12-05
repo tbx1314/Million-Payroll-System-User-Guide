@@ -16,9 +16,12 @@ import { useState } from "react";
  * during this one's render. Put those in an effect keyed to `open`.
  */
 export function useOnOpen(open: boolean, start: () => void) {
+  // Track previous `open` value in state to detect transitions during render (derived-state pattern)
   const [wasOpen, setWasOpen] = useState(open);
+
   if (open !== wasOpen) {
     setWasOpen(open);
+    // Reset local state synchronously before paint on the closed -> open transition
     if (open) start();
   }
 }

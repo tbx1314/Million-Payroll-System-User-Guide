@@ -7,7 +7,6 @@ export interface GuideImage {
 
 // 2. Structure for highlighted callout boxes (warnings, formulas, or tips)
 export interface GuideCallout {
-  title?: string;
   content: string;
 }
 

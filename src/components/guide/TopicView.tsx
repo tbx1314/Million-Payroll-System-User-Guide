@@ -7,10 +7,16 @@ import { TiltCard } from "@/components/motion/tilt-card";
 import { FolderTree, ZoomIn, X } from "lucide-react";
 
 interface TopicViewProps {
+  /** Active chapter data containing its title, number, and list of sub-topics */
   chapter: GuideChapter;
+  /** Callback fired as the user scrolls so the sidebar highlights the active sub-topic */
   onActiveTopicChange: (topicId: string) => void;
 }
 
+/**
+ * Parses single-asterisk syntax (e.g., "*admin*") inside sub-notes
+ * and renders those segments as bold Charcoal Ink text.
+ */
 function formatBoldText(text: string) {
   const parts = text.split(/(\*[^*]+\*)/g);
 
@@ -26,18 +32,24 @@ function formatBoldText(text: string) {
   });
 }
 
+/**
+ * Main documentation reader view.
+ * Renders the chapter header, sequential sub-topic sections, step cards,
+ * interactive screenshot cards, and a fullscreen image lightbox.
+ */
 export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
+  // Tracks the currently enlarged screenshot for the fullscreen lightbox modal
   const [zoomedImage, setZoomedImage] = useState<{
     src: string;
     alt: string;
   } | null>(null);
 
-  // Automatically highlight the active sub-topic while scrolling (including at the bottom)
+  // Scroll-spy: automatically updates the active sub-topic in the sidebar while scrolling
   useEffect(() => {
     if (chapter.topics.length === 0) return;
 
     const handleScroll = () => {
-      // 1. If scrolled to the very bottom of the page, select the last sub-topic
+      // 1. Force-select the last sub-topic when the user reaches the bottom of the page
       const reachedBottom =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 24;
@@ -48,7 +60,7 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
         return;
       }
 
-      // 2. Otherwise, pick the last section whose heading has passed 180px from the top
+      // 2. Otherwise, pick the last sub-topic heading that has scrolled past 180px from top
       let currentId = chapter.topics[0].id;
       for (const topic of chapter.topics) {
         const el = document.getElementById(topic.id);
@@ -69,7 +81,7 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
 
   return (
     <article className="min-w-0 flex-1 px-4 py-8 sm:px-8 lg:px-12">
-      {/* Chapter Banner */}
+      {/* Chapter Header Banner */}
       <ScrollReveal y={12} blur={6} duration={0.45}>
         <div className="mb-10 border-b border-border pb-6">
           <span className="inline-block rounded-full bg-card px-3 py-1 text-xs font-semibold text-primary">
@@ -81,7 +93,7 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
         </div>
       </ScrollReveal>
 
-      {/* All Sub-Topics in this Chapter */}
+      {/* Sub-Topics List (or empty-chapter placeholder) */}
       {chapter.topics.length === 0 ? (
         <div className="rounded-xl border border-dashed border-border-strong bg-card p-10 text-center text-sm text-muted-foreground">
           Content and updated screenshots for <strong>{chapter.title}</strong>{" "}
@@ -90,8 +102,12 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
       ) : (
         <div className="space-y-16">
           {chapter.topics.map((topic) => (
-            <section id={topic.id} className="scroll-mt-24 space-y-6">
-              {/* Sub-Topic Heading & Menu Path */}
+            <section
+              key={topic.id}
+              id={topic.id}
+              className="scroll-mt-24 space-y-6"
+            >
+              {/* Sub-Topic Heading & Software Navigation Breadcrumb */}
               <ScrollReveal y={16} blur={8}>
                 <div className="border-l-4 border-primary pl-4">
                   <h2 className="text-xl font-bold text-foreground sm:text-2xl">
@@ -106,7 +122,7 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
                 </div>
               </ScrollReveal>
 
-              {/* Steps inside this Sub-Topic */}
+              {/* Step Cards inside this Sub-Topic */}
               {topic.steps.length === 0 ? (
                 <ScrollReveal y={16} blur={6}>
                   <div className="rounded-xl border border-dashed border-border bg-card p-6 text-sm text-slate-400">
@@ -117,6 +133,7 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
               ) : (
                 <div className="space-y-6">
                   {topic.steps.map((step, stepIndex) => {
+                    // Normalize single `image` or multiple `images` into a single array
                     const stepImages =
                       step.images ?? (step.image ? [step.image] : []);
 
@@ -129,20 +146,24 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
                         className="rounded-xl border border-border bg-card p-5 shadow-none sm:p-6"
                       >
                         <div className="flex items-start gap-3.5">
+                          {/* Step Number Badge */}
                           {step.stepNumber && (
                             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
                               {step.stepNumber}
                             </span>
                           )}
 
+                          {/* Step Body Content */}
                           <div className="min-w-0 flex-1 space-y-3">
+                            {/* Primary Step Instruction */}
                             <TextReveal
                               text={step.instruction}
                               stagger={0.035}
                               delay={0.08}
-                              className="text-lg leading-relaxed font-bold text-foreground text-primary"
+                              className="text-lg leading-relaxed font-bold text-primary"
                             />
 
+                            {/* Optional Sub-Notes (supports *bold* formatting, no bullet dots) */}
                             {step.subNotes && step.subNotes.length > 0 && (
                               <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
                                 {step.subNotes.map((note, i) => (
@@ -151,28 +172,26 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
                               </ul>
                             )}
 
+                            {/* Optional Callout Box with Rockbell Orange Accent Bar */}
                             {step.callout && (
                               <div className="mt-4 rounded-xl border border-border border-l-4 border-l-primary bg-background px-5 py-4 text-sm">
-                                {step.callout.title && (
-                                  <p className="mb-1 font-semibold text-foreground">
-                                    {step.callout.title}
-                                  </p>
-                                )}
-                                <p className="leading-relaxed text-muted-foreground">
+                                <p className="mb-1 font-semibold text-foreground">
                                   {step.callout.content}
                                 </p>
                               </div>
                             )}
 
+                            {/* Sequential Top-to-Down Screenshot Cards */}
                             {stepImages.length > 0 && (
                               <div className="mt-4 flex flex-col items-center gap-4">
                                 {stepImages.map((img, imgIdx) => (
                                   <TiltCard
                                     key={imgIdx}
                                     max={6}
-                                    className="w-fit max-w-full overflow-hidden rounded-lg border border-border bg-background shadow-none hover:border-primary hover:ring-3 hover:ring-primary/30"
+                                    className="w-fit max-w-full overflow-hidden rounded-lg border border-border bg-background hover:border-primary hover:ring-3 hover:ring-primary/20"
                                   >
                                     <figure>
+                                      {/* Clickable Image Area (triggers fullscreen zoom) */}
                                       <div
                                         onClick={() => setZoomedImage(img)}
                                         className="group relative cursor-zoom-in"
@@ -187,6 +206,8 @@ export function TopicView({ chapter, onActiveTopicChange }: TopicViewProps) {
                                           Click to enlarge
                                         </span>
                                       </div>
+
+                                      {/* Optional Image Caption Footer */}
                                       {img.caption && (
                                         <figcaption className="border-t border-border bg-card px-4 py-2 text-center text-xs text-muted-foreground">
                                           {img.caption}

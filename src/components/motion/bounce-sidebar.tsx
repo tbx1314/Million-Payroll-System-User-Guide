@@ -11,19 +11,27 @@ import {
 import { cn } from "@/lib/utils";
 
 export interface BounceSidebarItem {
+  /** Unique identifier matching the target sub-topic section ID */
   id: string;
+  /** Display label rendered inside the navigation button */
   label: ReactNode;
 }
 
 export interface BounceSidebarProps {
+  /** Ordered list of sidebar navigation items */
   items: BounceSidebarItem[];
+  /** Currently active item ID */
   value: string;
+  /** Callback fired when the user clicks a sidebar item */
   onValueChange?: (value: string) => void;
+  /** Accessible label for the `<nav>` landmark (default: "Sidebar navigation") */
   ariaLabel?: string;
 }
 
+/** Diameter (in pixels) of the active orange indicator dot (`h-1.5 w-1.5`) */
 const DOT_SIZE = 6;
 
+/** Base spring physics for the indicator dot's movement */
 const BOUNCE_SPRING = {
   type: "spring",
   stiffness: 280,
@@ -31,9 +39,14 @@ const BOUNCE_SPRING = {
   mass: 0.3,
 } as const;
 
+/** Controls the maximum horizontal curve and pixel bulge of the dot's arc trajectory */
 const ARC_MAX_STRENGTH = 0.26;
 const ARC_MAX_BULGE = 40;
 
+/**
+ * Vertical sidebar navigation featuring an active Rockbell-orange dot
+ * that travels along a curved spring arc between selected items.
+ */
 export function BounceSidebar({
   items,
   value,
@@ -41,6 +54,8 @@ export function BounceSidebar({
   ariaLabel = "Sidebar navigation",
 }: BounceSidebarProps) {
   const reduce = useReducedMotion();
+
+  // Fall back to the first item if the provided `value` is not in the current list
   const selectedValue = items.some((item) => item.id === value)
     ? value
     : (items[0]?.id ?? "");
@@ -54,10 +69,12 @@ export function BounceSidebar({
   const dotYRef = useRef(0);
   const [dot, animateDot] = useAnimate<HTMLSpanElement>();
 
+  // Keep latest selected value accessible inside ResizeObserver callbacks
   useEffect(() => {
     selectedValueRef.current = selectedValue;
   }, [selectedValue]);
 
+  // Immediately teleports the indicator dot to a vertical Y offset without animation
   const placeDot = useCallback(
     (destinationY: number) => {
       if (!dot.current) return;
@@ -68,6 +85,7 @@ export function BounceSidebar({
     [animateDot, dot],
   );
 
+  // Recalculates and snaps the dot to the vertical center of the active item on layout resize
   const snapIndicator = useCallback(() => {
     const selectedItem = itemRefs.current.get(selectedValueRef.current);
     if (!selectedItem) return;
@@ -76,6 +94,7 @@ export function BounceSidebar({
     );
   }, [placeDot]);
 
+  // Animates the dot along a curved arc from its previous position to the newly active item
   const positionIndicator = useCallback(
     (shouldAnimate: boolean) => {
       const selectedItem = itemRefs.current.get(selectedValue);
@@ -84,6 +103,7 @@ export function BounceSidebar({
       const destinationY =
         selectedItem.offsetTop + (selectedItem.offsetHeight - DOT_SIZE) / 2;
 
+      // Snap instantly on initial mount, when reduced motion is enabled, or when index hasn't changed
       if (!hasPositionRef.current || reduce || !shouldAnimate || !dot.current) {
         placeDot(destinationY);
         previousIndexRef.current = selectedIndex;
@@ -92,6 +112,7 @@ export function BounceSidebar({
 
       const distance = destinationY - dotYRef.current;
       const travel = Math.abs(distance);
+      // Scale spring tension and mass slightly for longer jumps across multiple items
       const longJumpProgress = Math.min(1, Math.max(0, (travel - 48) / 120));
       dotYRef.current = destinationY;
 
@@ -103,6 +124,7 @@ export function BounceSidebar({
           stiffness: BOUNCE_SPRING.stiffness - 60 * longJumpProgress,
           damping: BOUNCE_SPRING.damping + longJumpProgress,
           mass: BOUNCE_SPRING.mass + 0.15 * longJumpProgress,
+          // Curve the dot outward to the left while traveling down ("ccw") or up ("cw")
           path: arc({
             strength: Math.min(ARC_MAX_STRENGTH, ARC_MAX_BULGE / travel),
             direction: distance > 0 ? "ccw" : "cw",
@@ -115,12 +137,14 @@ export function BounceSidebar({
     [animateDot, dot, placeDot, reduce, selectedIndex, selectedValue],
   );
 
+  // Run before browser paint whenever the active index changes so the dot never flickers
   useLayoutEffect(() => {
     const shouldAnimate =
       hasPositionRef.current && previousIndexRef.current !== selectedIndex;
     positionIndicator(shouldAnimate);
   }, [positionIndicator, selectedIndex]);
 
+  // Re-align the dot if text wrapping or sidebar width changes item heights
   useLayoutEffect(() => {
     const list = listRef.current;
     if (!list || typeof ResizeObserver === "undefined") return;
@@ -136,6 +160,7 @@ export function BounceSidebar({
         ref={listRef}
         className="relative flex list-none flex-col gap-1.5 pl-6"
       >
+        {/* Floating Rockbell-Orange Active Indicator Dot */}
         {selectedIndex >= 0 ? (
           <li
             aria-hidden="true"
@@ -149,6 +174,7 @@ export function BounceSidebar({
           </li>
         ) : null}
 
+        {/* Sub-Topic Navigation Buttons */}
         {items.map((item) => {
           const active = item.id === selectedValue;
 
