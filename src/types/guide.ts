@@ -10,11 +10,17 @@ export interface GuideCallout {
   content: string;
 }
 
+export interface GuideFieldHint {
+  field: string;
+  description: string;
+}
+
 // 3. Structure for a single step inside a topic
 export interface GuideStep {
   stepNumber?: number; // Optional step number (1, 2, 3...)
   instruction: string; // Main action text for this step
   subNotes?: string[]; // Bullet points explaining fields (e.g., CPF, SDL, Taxable)
+  fieldHints?: GuideFieldHint[]; // Rendered inside BouncyAccordion below the image
   image?: GuideImage; // Screenshot showing the Million Payroll screen
   images?: GuideImage[]; // Multiple screenshots for one step
   callout?: GuideCallout; // Special alert box (e.g., "Backup database before Year End")

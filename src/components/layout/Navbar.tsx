@@ -41,7 +41,12 @@ export function Navbar({
         keywords: [
           chapter.title,
           topic.menuPath ?? "",
-          ...topic.steps.map((s) => s.instruction),
+          ...topic.steps.flatMap((s) => [
+            s.instruction,
+            ...(s.subNotes ?? []),
+            ...(s.fieldHints?.flatMap((h) => [h.field, h.description]) ?? []),
+            s.callout?.content ?? "",
+          ]),
         ],
         icon: FileText,
       })),
