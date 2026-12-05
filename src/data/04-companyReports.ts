@@ -15,11 +15,11 @@ export const companyReportsChapter: GuideChapter = {
           instruction: "Open Personnel Reports and Set Filter Criteria",
           images: [
             {
-              src: "/images/4_company reports/1_personnel_report.png",
+              src: "/images/4_company_reports/1_personnel_report.png",
               alt: "Navigate to Reports -> Personal Reports",
             },
             {
-              src: "/images/4_company reports/2_personnel_report.png",
+              src: "/images/4_company_reports/2_personnel_report.png",
               alt: "Configure employee filters and select report type in Personnel Reports",
             },
           ],
@@ -50,7 +50,7 @@ export const companyReportsChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Preview Employee Information Report",
           image: {
-            src: "/images/4_company reports/3_personnel_report.png",
+            src: "/images/4_company_reports/3_personnel_report.png",
             alt: "Preview Personnel Information - General report",
           },
           subNotes: [
@@ -69,11 +69,11 @@ export const companyReportsChapter: GuideChapter = {
           instruction: "Select Month Range, Payroll Types, and Report Category",
           images: [
             {
-              src: "/images/4_company reports/4_management_report.png",
+              src: "/images/4_company_reports/4_management_report.png",
               alt: "Navigate to Reports -> Management Reports",
             },
             {
-              src: "/images/4_company reports/5_management_report.png",
+              src: "/images/4_company_reports/5_management_report.png",
               alt: "Configure Management Reports filters, Payroll Type, and report selection",
             },
           ],
@@ -104,7 +104,7 @@ export const companyReportsChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Preview Monthly Salary Summary Report",
           image: {
-            src: "/images/4_company reports/6_management_report.png",
+            src: "/images/4_company_reports/6_management_report.png",
             alt: "Preview Management Reports - Employee Pay summary",
           },
           subNotes: [
@@ -123,11 +123,11 @@ export const companyReportsChapter: GuideChapter = {
           instruction: "Select Annual Report Type and Filters",
           images: [
             {
-              src: "/images/4_company reports/7_12_month_report.png",
+              src: "/images/4_company_reports/7_12_month_report.png",
               alt: "Navigate to Reports -> 12 Month Reports",
             },
             {
-              src: "/images/4_company reports/8_12_month_report.png",
+              src: "/images/4_company_reports/8_12_month_report.png",
               alt: "Select report type in 12-Month Reports window",
             },
           ],
@@ -140,7 +140,7 @@ export const companyReportsChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Preview Full-Year 12-Month Breakdown",
           image: {
-            src: "/images/4_company reports/9_12_month_report.png",
+            src: "/images/4_company_reports/9_12_month_report.png",
             alt: "Preview 12-Month Reports - Employee Pay across January to December",
           },
           subNotes: [
@@ -159,11 +159,11 @@ export const companyReportsChapter: GuideChapter = {
           instruction: "Open Account Department Reports and Select Period",
           images: [
             {
-              src: "/images/4_company reports/10_acc_dept_report.png",
+              src: "/images/4_company_reports/10_acc_dept_report.png",
               alt: "Navigate to Reports -> Account Department Reports",
             },
             {
-              src: "/images/4_company reports/11_acc_dept_report.png",
+              src: "/images/4_company_reports/11_acc_dept_report.png",
               alt: "Select payroll month and filters for Account Department Report",
             },
           ],
@@ -176,7 +176,7 @@ export const companyReportsChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Preview Accounting Journal and Statutory Summary",
           image: {
-            src: "/images/4_company reports/12_acc_dept_report.png",
+            src: "/images/4_company_reports/12_acc_dept_report.png",
             alt: "Preview Account Department Reports salary and government contribution totals",
           },
           subNotes: [
