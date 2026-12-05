@@ -1,23 +1,10 @@
 import type { GuideChapter } from "@/types/guide";
 
-/**
- * Chapter 2 – General Maintenance
- *
- * NOTE: image paths assume the folder and files were renamed as follows:
- *   - folder: "2_general maintenance"  ->  "2_general_maintenance"
- *   - 31_maintain_miscellaneous_race.png.png  ->  31_maintain_miscellaneous_race.png
- *   - 43_maintain_B:F_leave.png  ->  43_maintain_BF_leave.png
- *   - 44_maintain_B:F_leave.png  ->  44_maintain_BF_leave.png
- *   - 42_..._allowance_&_deduction.png  ->  42_..._allowance_and_deduction.png
- */
 export const generalMaintenanceChapter: GuideChapter = {
   id: "general-maintenance",
   chapterNumber: 2,
   title: "General Maintenance",
   topics: [
-    // ------------------------------------------------------------------
-    // 1. SETUP COMPANY PROFILE
-    // ------------------------------------------------------------------
     {
       id: "setup-company-profile",
       title: "Setup Company Profile",
@@ -27,7 +14,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open General Setup",
           image: {
-            src: "/images/2_general_maintenance/1_setup_company_profile.png",
+            src: "/images/2_general maintenance/1_setup_company_profile.png",
             alt: "Navigate to System -> General Setup",
           },
           subNotes: [
@@ -38,17 +25,16 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Fill in Company General Information",
           image: {
-            src: "/images/2_general_maintenance/2_setup_company_profile.png",
+            src: "/images/2_general maintenance/2_setup_company_profile.png",
             alt: "Fill in Company tab details in General Setup",
           },
           subNotes: [
             "Under the *Company* tab, enter your company's name, address, registration number, tax number, and contact details, then set the active payroll period.",
-            "Click *OK* to save.",
           ],
           fieldHints: [
             {
               field: "Payroll Year",
-              description: "Sets the current active payroll year.",
+              description: "Sets the current active financial payroll year.",
             },
             {
               field: "This Month",
@@ -58,7 +44,7 @@ export const generalMaintenanceChapter: GuideChapter = {
             {
               field: "Default Currency",
               description:
-                "Displays the base currency selected when the company database was created (e.g., SGD).",
+                "Displays the base currency configured when the company database was created (e.g., SGD).",
             },
           ],
         },
@@ -66,12 +52,11 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 3,
           instruction: "Configure Transaction Settings",
           image: {
-            src: "/images/2_general_maintenance/3_setup_company_profile.png",
+            src: "/images/2_general maintenance/3_setup_company_profile.png",
             alt: "Configure Transaction tab settings in General Setup",
           },
           subNotes: [
             "Switch to the *Transaction* tab to configure leave entitlement rules, overtime caps, deduction ratios, and pay rounding.",
-            "Click *OK* to save.",
           ],
           fieldHints: [
             {
@@ -82,41 +67,37 @@ export const generalMaintenanceChapter: GuideChapter = {
             {
               field: "If the joining day of employee over",
               description:
-                "Sets a monthly cut-off day (e.g., 15). An employee joining after this day starts accruing annual leave from the 1st day of the following month.",
+                "Sets a monthly cut-off day (e.g., 15). Employees joining after this day begin accruing annual leave on the 1st day of the following month.",
             },
             {
               field: "Maximum pay allowed to calculate OT",
               description:
-                "Caps the basic salary figure used when calculating overtime rates for higher-earning staff.",
+                "Caps the basic salary figure used when calculating hourly overtime rates for higher-earning staff.",
             },
             {
               field: "Lateness / No Pay Hour deduction ratio",
               description:
-                "Ratio applied when deducting salary for lateness or no-pay hours (default is 1.00).",
+                "Multiplier ratio applied when deducting salary for lateness or no-pay hours (default is 1.00).",
             },
             {
-              field: "Rounding Method & Round to Smallest Unit",
+              field: "Rounding Method & Smallest Unit",
               description:
-                "Sets the rounding rule and smallest unit (in cents) separately for Basic Pay (gross pay), Net Pay, and Encashment.",
+                "Configures rounding rules and smallest unit (in cents) independently for Basic Pay, Net Pay, and Encashment.",
             },
             {
               field: "Add Ordinary Allowance into Month Rate",
               description:
-                "Adds fixed ordinary allowances to basic pay when calculating the month rate used for bonus.",
+                "Includes fixed ordinary allowances together with basic pay when computing bonus rates.",
+            },
+            {
+              field: "Enable Piecework Pay",
+              description:
+                "Enables per-piece wage calculation for piece-rated employees.",
             },
             {
               field: "Auto update the leave of out-of-bound",
               description:
-                "Automatically updates out-of-bound leave when a new payroll is added, so newly joined staff are calculated on calendar days.",
-            },
-            {
-              field: "Enable Piecework Pay",
-              description: "Enables salary calculation per piece produced.",
-            },
-            {
-              field: "Skill Development Levy Formula",
-              description:
-                "The formula the system uses to calculate SDL. Leave the default unless advised otherwise.",
+                "Automatically calculates calendar-day pro-rated leave adjustments for newly joined staff when creating a new payroll.",
             },
           ],
         },
@@ -124,32 +105,27 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 4,
           instruction: "Enter Person In Charge Details",
           image: {
-            src: "/images/2_general_maintenance/4_setup_company_profile.png",
+            src: "/images/2_general maintenance/4_setup_company_profile.png",
             alt: "Fill in Person In Charge details under Other tab",
           },
           subNotes: [
-            "Open the *Other* tab, enter the *Person In Charge* information, set the payslip email defaults if needed, and click *OK* to save.",
+            "Open the *Other* tab, enter the *Person In Charge* information, configure any payslip email defaults if needed, and click *OK* to save.",
           ],
           fieldHints: [
             {
               field: "Person In Charge",
               description:
-                "Name, I/C No., Job Title, Phone, Fax, and Email of the authorised officer. These appear on Human Resource letters.",
+                "Name, I/C No., Job Title, Phone, Fax, and Email of the authorized officer—automatically printed on Human Resource letters.",
             },
             {
               field: "Payslip Email",
               description:
-                "Default email subject and HTML content used when emailing payslips to employees.",
+                "Default email subject line and HTML body template used when emailing payslips to employees.",
             },
             {
               field: "Default Input Format",
               description:
-                "Sets the default format for amount fields, e.g., 9,999,999.99 (two decimals) or 9,999,999,999 (no decimals).",
-            },
-            {
-              field: "Main Screen Reminder",
-              description:
-                "Number of days before a residential permit expires that a reminder is shown on the main screen (e.g., 30).",
+                "Sets the decimal and thousand-separator display format for currency amounts.",
             },
           ],
           callout: {
@@ -159,10 +135,6 @@ export const generalMaintenanceChapter: GuideChapter = {
         },
       ],
     },
-
-    // ------------------------------------------------------------------
-    // 2. MAINTAIN WORK TABLE
-    // ------------------------------------------------------------------
     {
       id: "maintain-work-table",
       title: "Maintain Work Table",
@@ -172,7 +144,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open Work Table Settings",
           image: {
-            src: "/images/2_general_maintenance/5_maintain_work_table.png",
+            src: "/images/2_general maintenance/5_maintain_work_table.png",
             alt: "Navigate to Setting -> Work Table",
           },
           subNotes: [
@@ -183,61 +155,48 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Select a Work Table to Edit",
           image: {
-            src: "/images/2_general_maintenance/6_maintain_work_table.png",
-            alt: "Select default Work Table WT01 and click Edit",
+            src: "/images/2_general maintenance/6_maintain_work_table.png",
+            alt: "Select default Work Table WT01",
           },
           subNotes: [
-            "Select the system default work table (*WT01*) and click *Edit*. Click *Add* instead to create another work table for a different group of staff.",
+            "Select the system default work table (*WT01*) and click *Edit* (or click *Add* to create a separate work schedule for another department).",
           ],
         },
         {
           stepNumber: 3,
           instruction: "Configure Working Days and Rate Formulas",
           image: {
-            src: "/images/2_general_maintenance/7_maintain_work_table.png",
-            alt: "Edit Work Table working days method and rate formulas",
+            src: "/images/2_general maintenance/7_maintain_work_table.png",
+            alt: "Edit Work Table working days and rate formulas",
           },
           subNotes: [
-            "Choose a *Working Days Method*, click *Generate* to fill in the monthly table, check the rate formulas, and click *Save*.",
+            "Choose a *Working Days Method*, click *Generate* to populate the monthly working days table, verify the rate formulas, and click *Save*.",
           ],
           fieldHints: [
             {
-              field: "Work Days Per Month & Daily Work Hours",
-              description:
-                "Standard working days in a month (e.g., 26.00) and working hours in a day (e.g., 8.00).",
-            },
-            {
-              field: "Hourly Rate Formula & Half Basic Rate Formula",
-              description:
-                "Formulas used to derive the hourly rate and the half-month basic rate from BASIC_RATE.",
-            },
-            {
               field: "Working Days Method",
               description:
-                "Sets the workweek pattern: 4, 5, 5½, 6 or 7 days per week, or fixed working days for months. Click Generate after choosing.",
+                "Sets the standard workweek pattern (4, 5, 5½, 6, or 7 days per week, or fixed working days per month) before clicking Generate.",
             },
             {
-              field: "Monthly column",
+              field: "Month Column",
               description:
-                "Working days in the month, used when salary is paid once a month.",
+                "Defines total working days per month when salary is paid once a month (Monthly pay basis).",
             },
             {
-              field: "1st Half & 2nd Half columns",
+              field: "1st Half & 2nd Half Columns",
               description:
-                "Working days in each half of the month, used when salary is paid twice a month.",
+                "Defines the split working days per period when salary is paid twice a month (Fortnightly pay basis).",
             },
             {
-              field: "Holiday column",
-              description: "Number of public holidays falling in each month.",
+              field: "Hourly & Half Basic Rate Formula",
+              description:
+                "System formulas used to derive hourly overtime rates and half-month basic pay from BASIC_RATE.",
             },
           ],
         },
       ],
     },
-
-    // ------------------------------------------------------------------
-    // 3. MAINTAIN PAYMENT TABLE
-    // ------------------------------------------------------------------
     {
       id: "maintain-payment-table",
       title: "Maintain Payment Table",
@@ -247,7 +206,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open Payment Table",
           image: {
-            src: "/images/2_general_maintenance/9_maintain_payment_table.png",
+            src: "/images/2_general maintenance/9_maintain_payment_table.png",
             alt: "Navigate to Setting -> Payment Table",
           },
           subNotes: [
@@ -258,35 +217,19 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Review CPF, SDL, and Taxable Contributions",
           image: {
-            src: "/images/2_general_maintenance/10_maintain_payment_table.png",
+            src: "/images/2_general maintenance/10_maintain_payment_table.png",
             alt: "Payment Table CPF, SDL, and Taxable checkboxes",
           },
           subNotes: [
-            "Review which items contribute to *CPF*, *SDL*, and *Taxable* income, then click *OK*.",
-          ],
-          fieldHints: [
-            {
-              field: "Contribution From Pay",
-              description:
-                "Pay types such as 1st Half Pay, Bonus, Commission, Director Fee, Piecework Pay, Non-Pay Leave, Lateness and Early Departure, No Pay Hour, and Encashing Leave, each with CPF, SDL, and Taxable options.",
-            },
-            {
-              field: "Immediate Deduction From Pay",
-              description:
-                "Controls whether CPF and SDL are deducted immediately for 1st Half Pay, Bonus, and Commission.",
-            },
+            "Review which pay and deduction items contribute to *CPF*, *SDL*, and *Taxable* income, then click *OK*.",
           ],
           callout: {
             content:
-              "Changing the CPF and SDL checkboxes is optional. Otherwise, treat this table as view-only.",
+              "Adjusting CPF and SDL checkboxes is optional—in most cases, this table is view-only using the default statutory rules.",
           },
         },
       ],
     },
-
-    // ------------------------------------------------------------------
-    // 4. MAINTAIN CPF TABLE
-    // ------------------------------------------------------------------
     {
       id: "maintain-cpf-table",
       title: "Maintain CPF Table",
@@ -294,38 +237,32 @@ export const generalMaintenanceChapter: GuideChapter = {
       steps: [
         {
           stepNumber: 1,
-          instruction: "Open Statutory Setting",
+          instruction: "Open CPF Table",
           image: {
-            src: "/images/2_general_maintenance/11_maintain_CPF_table.png",
-            alt: "Navigate to Setting -> Statutory Setting",
+            src: "/images/2_general maintenance/11_maintain_CPF_table.png",
+            alt: "Navigate to Setting -> Statutory Setting -> 1. CPF Table",
           },
           subNotes: [
-            "From the top menu bar, click *Setting* and select *Statutory Setting*.",
+            "Click *Setting* -> *Statutory Setting* -> *1. CPF Table* from the top menu.",
           ],
         },
         {
           stepNumber: 2,
-          instruction: "Select CPF Table and Review the Categories",
+          instruction: "View CPF Contribution Categories and Ceilings",
           image: {
-            src: "/images/2_general_maintenance/12_maintain_CPF_table.png",
-            alt: "CPF Table categories, ceilings and Edit button",
+            src: "/images/2_general maintenance/12_maintain_CPF_table.png",
+            alt: "CPF Table categories and wage ceilings",
           },
           subNotes: [
-            "In the *Statutory Setting* window, select *1. CPF Table* and click *OK*.",
-            "Review the CPF categories: Citizen or PR 3 years onwards, 1st and 2nd year PR (graduated or full employer rates), and No CPF.",
-            "Check the *Default Ceiling*, *Wage Cap*, and *Total Ceiling* for each category. Click *Edit* only if you need to change a ceiling.",
+            "Inspect the pre-configured CPF categories (Citizen/PR 3rd year onwards, 1st/2nd year PR graduated/full employer rates, and No CPF) along with their Ordinary Wages and Total CPF ceilings, then click *Close*.",
           ],
           callout: {
             content:
-              "The CPF Table is pre-configured by the system. Treat it as view-only unless you are advised to change it.",
+              "The CPF Table is pre-configured by the system as view-only.",
           },
         },
       ],
     },
-
-    // ------------------------------------------------------------------
-    // 5. MAINTAIN BANK DETAILS
-    // ------------------------------------------------------------------
     {
       id: "maintain-bank-details",
       title: "Maintain Bank Details",
@@ -335,7 +272,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open Bank Maintenance",
           image: {
-            src: "/images/2_general_maintenance/13_bank_details.png",
+            src: "/images/2_general maintenance/13_bank_details.png",
             alt: "Navigate to Setting -> Bank",
           },
           subNotes: [
@@ -344,59 +281,50 @@ export const generalMaintenanceChapter: GuideChapter = {
         },
         {
           stepNumber: 2,
-          instruction: "Click Add and Fill in the Bank Details",
+          instruction: "Click Add to Create a Bank Record",
           image: {
-            src: "/images/2_general_maintenance/14_bank_details.png",
-            alt: "Click Add in the Bank window and fill in the Add New Bank form",
+            src: "/images/2_general maintenance/14_bank_details.png",
+            alt: "Click Add button in Bank listing window",
           },
           subNotes: [
-            "Click *Add* at the bottom of the *Bank* window.",
-            "Fill in the bank details and the *APS Setting* tab, then click *Save*.",
-          ],
-          fieldHints: [
-            {
-              field: "Code & Description",
-              description:
-                "A short code for the bank (e.g., DBS) and the full bank name.",
-            },
-            {
-              field: "Branch Name, Branch Code & Account No.",
-              description: "The branch and the company's bank account details.",
-            },
-            {
-              field: "Address & State Code",
-              description: "The bank's address and state code.",
-            },
-            {
-              field: "Originator Name, Originator ID & Organization ID",
-              description:
-                "Company identifiers issued by your bank for Auto-Pay System (APS) salary submissions.",
-            },
-            {
-              field: "APS Format",
-              description:
-                "The bank-specific file format used when exporting the salary payment file.",
-            },
+            "Click the *Add* button at the bottom of the Bank window to register your company's disbursing bank.",
           ],
         },
         {
           stepNumber: 3,
-          instruction: "Select the Bank ID",
+          instruction: "Enter Bank Details and APS Settings",
           image: {
-            src: "/images/2_general_maintenance/15_bank_details.png",
-            alt: "Select the Bank ID from the Find Bank ID list",
+            src: "/images/2_general maintenance/15_bank_details.png",
+            alt: "Fill in company bank details and APS settings",
           },
           subNotes: [
-            "Click the dropdown arrow next to *Bank ID* to open the *Find Bank ID* list.",
-            "Select your bank (e.g., 7171 DBS Bank Ltd) and click *OK*.",
+            "Fill in your company bank account particulars and configure the *APS Setting* tab for bank GIRO/auto-pay file exports, then click *Save*.",
+          ],
+          fieldHints: [
+            {
+              field: "Code, Description & Bank ID",
+              description:
+                "Short bank code (e.g., UOB), full bank name, and official interbank clearing ID.",
+            },
+            {
+              field: "Account No. & Address",
+              description:
+                "Company debiting bank account number and branch address printed on Payment Advice letters.",
+            },
+            {
+              field: "Originator Name, ID & Organization ID",
+              description:
+                "Company identifiers issued by your bank for Auto-Pay System (APS) / GIRO batch submissions.",
+            },
+            {
+              field: "APS Format",
+              description:
+                "Bank-specific electronic file specification used when exporting salary crediting files.",
+            },
           ],
         },
       ],
     },
-
-    // ------------------------------------------------------------------
-    // 6. MAINTAIN STATUTORY SETTING
-    // ------------------------------------------------------------------
     {
       id: "maintain-statutory-setting",
       title: "Maintain Statutory Setting",
@@ -404,69 +332,63 @@ export const generalMaintenanceChapter: GuideChapter = {
       steps: [
         {
           stepNumber: 1,
-          instruction: "Fill in Employer File No. and Person in Charge",
+          instruction: "Open Organisation Setting",
           image: {
-            src: "/images/2_general_maintenance/16_maintain_statutory_setting.png",
-            alt: "Organisation Setting General tab with Employer File No. and Person in Charge",
+            src: "/images/2_general maintenance/16_maintain_statutory_setting.png",
+            alt: "Fill in Employer File No and Person in Charge under General tab",
           },
           subNotes: [
-            "Go to *Setting* -> *Statutory Setting* and select *3. Organisation Setting*.",
-            "Select *CPF* from the list on the left (the list also has *Income Tax* and *MOM*), open the *General* tab, fill in the details, and click *Save*.",
+            "Go to *Setting* -> *Statutory Setting* -> *Organisation Setting*.",
+            "Select *CPF* or *Income Tax* from the left list, click *Edit*, fill in the *General* tab, and click *Save*.",
           ],
           fieldHints: [
             {
               field: "Employer File No.",
-              description: "Your company's employer file number for CPF.",
-            },
-            {
-              field: "Branch Name, Bank ID & Account No.",
               description:
-                "The CPF branch and the bank account used for payment.",
+                "Your company's CPF Submission Number (CSN) or IRAS tax reference number.",
             },
             {
               field: "Person in Charge",
               description:
-                "Name, I/C No. or Passport, Job Title, Phone, and Email of the contact person for statutory submissions.",
+                "Authorized contact person's Name, I/C or Passport No., Job Title, Phone, and Email for statutory submissions.",
             },
           ],
         },
         {
           stepNumber: 2,
-          instruction: "Fill in the Originator Details (Income Tax)",
+          instruction:
+            "Configure APS Settings for Income Tax / Statutory Submissions",
           image: {
-            src: "/images/2_general_maintenance/17_maintain_statutory_setting.png",
-            alt: "Organisation Setting APS tab with Originator Name and IDs",
+            src: "/images/2_general maintenance/17_maintain_statutory_setting.png",
+            alt: "Fill in Originator Name and IDs under APS tab",
           },
           subNotes: [
-            "Select *Income Tax* on the left, open the *APS* tab, fill in the originator details, and click *Save*.",
+            "Select *Income Tax* on the left, switch to the *APS* tab, enter the originator details, and click *Save*.",
           ],
           fieldHints: [
             {
               field: "Originator Name",
               description:
-                "The registered company name used in statutory electronic submissions.",
+                "Registered organization name submitted in statutory electronic files.",
             },
             {
-              field: "Originator ID, Organization ID & Branch Code",
+              field: "Originator ID & Organization ID",
               description:
-                "The employer reference IDs and branch code required for e-submission.",
+                "Official employer reference IDs required for CPF and IRAS e-submissions.",
             },
             {
               field: "APS Format",
-              description: "The electronic file format for the submission.",
+              description:
+                "Electronic submission format linked to your disbursing bank.",
             },
           ],
           callout: {
             content:
-              "You must fill in the Employer File No., Person in Charge, Originator Name, and Originator and Organization IDs.",
+              "You must complete the Employer File No., Person in Charge, Originator Name, and Originator/Organization ID fields before generating statutory reports or e-submissions.",
           },
         },
       ],
     },
-
-    // ------------------------------------------------------------------
-    // 7. MAINTAIN ALLOWANCE
-    // ------------------------------------------------------------------
     {
       id: "maintain-allowance",
       title: "Maintain Allowance",
@@ -476,7 +398,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open Allowance Maintenance",
           image: {
-            src: "/images/2_general_maintenance/18_maintain_allowance.png",
+            src: "/images/2_general maintenance/18_maintain_allowance.png",
             alt: "Navigate to Employee -> Allowance",
           },
           subNotes: [
@@ -485,81 +407,67 @@ export const generalMaintenanceChapter: GuideChapter = {
         },
         {
           stepNumber: 2,
-          instruction: "Click Add",
+          instruction: "Add a New Allowance Type",
           image: {
-            src: "/images/2_general_maintenance/19_maintain_allowance.png",
-            alt: "Allowance list with the Add button highlighted",
+            src: "/images/2_general maintenance/19_maintain_allowance.png",
+            alt: "Configure new allowance CPF, SDL, Taxable, and OT options",
           },
           subNotes: [
-            "The list shows existing allowances with their *Wages Type* and whether they are included in *CPF*, *SDL*, *Taxable*, and *BIK*.",
-            "Click *Add* to create a new allowance, or *Edit* to change an existing one.",
-          ],
-        },
-        {
-          stepNumber: 3,
-          instruction: "Configure the Allowance",
-          image: {
-            src: "/images/2_general_maintenance/20_maintain_allowance.png",
-            alt: "Allowance form with Wages Type, Included In, Special Type and IR8A Form Row No.",
-          },
-          subNotes: [
-            "Enter a *Code* and *Description*, choose the *Wages Type*, and tick the boxes that apply under *Included In*.",
-            "Set the *Special Type* and *IR8A Form Row No.* so the allowance reports correctly on IR8A, then click *Save*.",
+            "Click *Add*, enter a *Code* and *Description*, choose the *Wages Type*, and tick the statutory and overtime inclusion checkboxes.",
           ],
           fieldHints: [
             {
               field: "Wages Type",
               description:
-                "'Ordinary / Fixed' for regular allowances or 'Additional / Variable' for irregular ones.",
+                "Select 'Ordinary / Fixed' for regular monthly allowances or 'Additional / Variable' for ad-hoc allowances (affects CPF wage ceilings).",
             },
             {
-              field: "Included In: CPF, SDL, Taxable, BIK",
+              field: "CPF, SDL, Taxable & BIK",
               description:
-                "Tick to include the allowance in CPF, Skills Development Levy, taxable income, or Benefit-in-Kind.",
+                "Controls whether the allowance is subject to CPF, Skills Development Levy, income tax, or treated as a Benefit-in-Kind.",
             },
             {
-              field: "Included In: OT1 – OT6",
+              field: "OT1 – OT6",
               description:
-                "Include the allowance in overtime rates: OT1 = 1.0x, OT2 = 1.5x, OT3 = 2.0x, OT4 = 3.0x, OT5 = Rest Day, OT6 = Holiday.",
+                "Includes this allowance in the base rate when calculating Overtime 1.0x (OT1), 1.5x (OT2), 2.0x (OT3), 3.0x (OT4), Rest Day (OT5), or Holiday (OT6).",
             },
             {
-              field: "Non Pay Leave & Month Rate of Bonus and Commission",
+              field: "Non Pay Leave & Month Rate",
               description:
-                "Non Pay Leave controls how the allowance is treated when the employee takes non-pay leave. Month Rate includes the allowance in the month rate used for bonus and commission.",
+                "Determines whether the allowance is pro-rated for non-pay leave or included in Bonus/Commission month rates.",
             },
             {
               field: "Apply In",
               description:
-                "Choose 1st Half Pay or 2nd Half / Month End Pay (default).",
+                "Choose whether the allowance is paid during 1st Half Pay or 2nd Half / Month End Pay (Default).",
             },
-            {
-              field: "Formula & User Defined Fields",
-              description:
-                "Optional. Use a formula to calculate the allowance automatically, with user defined fields A, B and C.",
-            },
+          ],
+        },
+        {
+          stepNumber: 3,
+          instruction: "Map Special Type and IR8A Form Row",
+          image: {
+            src: "/images/2_general maintenance/20_maintain_allowance.png",
+            alt: "Map Special Type and IR8A Form Row No on Edit Allowance screen",
+          },
+          subNotes: [
+            "Configure the IR8A tax mapping fields so the allowance reports under the correct section on Form IR8A, then click *Save*.",
+          ],
+          fieldHints: [
             {
               field: "Special Type",
               description:
-                "Entertainment, Transportation, or Other. This decides which IR8A item d1 (i), (ii) or (iii) the allowance is reported under.",
+                "Categorizes the allowance as Entertainment, Transportation, or Other to map to IR8A Section d1 (i), (ii), or (iii).",
             },
             {
               field: "IR8A Form Row No.",
               description:
-                "Maps the allowance to a specific IR8A item (e.g., B = Bonus, D3 = Pension).",
-            },
-            {
-              field: "Print BIK in payslip",
-              description:
-                "Tick to show a Benefit-in-Kind allowance on the payslip.",
+                "Maps the allowance to a specific IR8A row when applicable (e.g., B for Bonus, D3 for Pension).",
             },
           ],
         },
       ],
     },
-
-    // ------------------------------------------------------------------
-    // 8. MAINTAIN DEDUCTION
-    // ------------------------------------------------------------------
     {
       id: "maintain-deduction",
       title: "Maintain Deduction",
@@ -569,7 +477,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open Deduction Maintenance",
           image: {
-            src: "/images/2_general_maintenance/21_maintain_deduction.png",
+            src: "/images/2_general maintenance/21_maintain_deduction.png",
             alt: "Navigate to Employee -> Deduction",
           },
           subNotes: [
@@ -578,49 +486,34 @@ export const generalMaintenanceChapter: GuideChapter = {
         },
         {
           stepNumber: 2,
-          instruction: "Add a Deduction",
+          instruction: "Add and Configure a Deduction Item",
           image: {
-            src: "/images/2_general_maintenance/22_maintain_deduction.png",
-            alt: "Deduction list and Add New Deduction form",
+            src: "/images/2_general maintenance/22_maintain_deduction.png",
+            alt: "Configure Add New Deduction fields and checkboxes",
           },
           subNotes: [
-            "The system comes with *ABS*, *CDAC*, *DONATE*, *ECF*, *LOAN*, *MBMF*, *SINDA*, and *YMF*.",
-            "Click *Add*, enter a *Code* and *Description*, choose the *Special Type* if it applies, set the options below, and click *Save*.",
+            "Click *Add*, enter a deduction *Code* and *Description* (system defaults such as *CDAC*, *SINDA*, *MBMF*, *ECF*, and *LOAN* are pre-loaded), configure its flags, and click *Save*.",
           ],
           fieldHints: [
             {
-              field: "Special Type",
+              field: "Included In (CPF, SDL, Taxable, OT1–OT6)",
               description:
-                "Links the deduction to a fund or type such as CDAC Fund, Donation, EC Fund, Loan, Mosque Building Fund, SINDA Fund, or Yayasan Mendaki Fund.",
-            },
-            {
-              field: "Included In: CPF, SDL, Taxable",
-              description:
-                "Tick to include the deduction in the CPF, SDL, or taxable income calculation.",
-            },
-            {
-              field: "Included In: OT1 – OT6",
-              description:
-                "Tick the overtime rates the deduction is included in: OT1 = 1.0x, OT2 = 1.5x, OT3 = 2.0x, OT4 = 3.0x, OT5 = Rest Day, OT6 = Holiday.",
+                "Tick any statutory or overtime bases that should be reduced by this deduction before calculation.",
             },
             {
               field: "Apply In",
               description:
-                "Choose 1st Half Pay or 2nd Half / Month End Pay (default).",
+                "Select whether the deduction applies in 1st Half Pay or 2nd Half / Month End Pay (Default).",
             },
             {
               field: "Paid By Employer",
               description:
-                "The amount is not deducted from the employee's salary. The employer pays it.",
+                "When ticked, the amount is borne by the employer instead of being deducted from the employee's net salary.",
             },
           ],
         },
       ],
     },
-
-    // ------------------------------------------------------------------
-    // 9. MAINTAIN OVERTIME
-    // ------------------------------------------------------------------
     {
       id: "maintain-overtime",
       title: "Maintain Overtime",
@@ -630,7 +523,7 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Open Overtime Maintenance",
           image: {
-            src: "/images/2_general_maintenance/23_maintain_overtime.png",
+            src: "/images/2_general maintenance/23_maintain_overtime.png",
             alt: "Navigate to Employee -> Overtime",
           },
           subNotes: [
@@ -639,76 +532,61 @@ export const generalMaintenanceChapter: GuideChapter = {
         },
         {
           stepNumber: 2,
-          instruction: "Select an Overtime Table and Set the Rounding",
+          instruction: "Select an Overtime Table to Edit",
           image: {
-            src: "/images/2_general_maintenance/24_maintain_overtime.png",
-            alt: "Overtime tables list and Edit Overtime form with Round Method dropdown",
+            src: "/images/2_general maintenance/24_maintain_overtime.png",
+            alt: "Select Overtime table OT01, OT01D, or OT01H",
           },
           subNotes: [
-            "Select the overtime table that matches the employee's pay basis and click *Edit*.",
-            "Choose the *Round Method* (Round Off, Round Up, or Round Down) and set the *Smallest Unit* in cents.",
+            "Choose the overtime table matching your employee pay basis and click *Edit*.",
           ],
           fieldHints: [
             {
               field: "OT01",
-              description: "Overtime table for Monthly Pay (full-time staff).",
+              description: "Overtime Table for Monthly Pay (Full-Time staff).",
             },
             {
               field: "OT01D",
               description:
-                "Overtime table for Daily Pay (part-time, paid by day).",
+                "Overtime Table for Daily Pay (Part-Time staff paid by daily rate).",
             },
             {
               field: "OT01H",
               description:
-                "Overtime table for Hourly Pay (part-time, paid by hour).",
-            },
-            {
-              field: "Round Up",
-              description:
-                "With a smallest unit of 5 cents, amounts from XXX.01 to XXX.04 become XXX.05, and XXX.06 to XXX.09 become XXX.10.",
-            },
-            {
-              field: "Round Down",
-              description:
-                "With a smallest unit of 5 cents, amounts from XXX.01 to XXX.04 become XXX.00, and XXX.06 to XXX.09 become XXX.05.",
+                "Overtime Table for Hourly Pay (Part-Time staff paid by hourly rate).",
             },
           ],
         },
         {
           stepNumber: 3,
-          instruction: "Set the Overtime Type and Statutory Flags",
+          instruction: "Configure Rounding Method and Statutory Flags",
           image: {
-            src: "/images/2_general_maintenance/25_maintain_overtime.png",
-            alt: "Overtime Type dropdown with Normal day, Rest day and Holiday options",
+            src: "/images/2_general maintenance/25_maintain_overtime.png",
+            alt: "Configure Round Method, Smallest Unit, and CPF/SDL/Taxable flags",
           },
           subNotes: [
-            "Set the *Type* for each overtime row, make sure *CPF*, *SDL*, and *Taxable* are ticked, and click *Save*.",
+            "Set the *Round Method* and *Smallest Unit*, confirm that *CPF*, *SDL*, and *Taxable* are ticked on each overtime row, and click *Save*.",
           ],
           fieldHints: [
             {
-              field: "Type",
+              field: "Round Method & Smallest Unit",
               description:
-                "Used by the thumbprint machine import file to recognise the overtime rate. Options: N = Normal day, R1 / R2 = Rest day #1 / #2, H1 / H2 = Holiday #1 / #2.",
+                "Choose Round Off, Round Up, or Round Down with a smallest unit in cents (e.g., Round Up to 5 cents rounds $10.01–$10.04 to $10.05).",
             },
             {
-              field: "Unit & Formula",
+              field: "Type",
               description:
-                "OT 1.0, 1.5, 2.0, and 3.0 times are paid per hour, e.g., ((12*BASIC_RATE)/2288)*1.5. Rest Day and Holiday are paid per day, e.g., (BASIC_RATE/WORK_DAY)*2 and *3.",
+                "Mapping code used when importing attendance/overtime hours from a thumbprint or biometric time-clock file.",
             },
             {
               field: "CPF, SDL & Taxable",
               description:
-                "Must be ticked for the overtime amount to count towards CPF, SDL, and taxable income.",
+                "Must be ticked so calculated overtime earnings contribute to CPF, SDL, and taxable income.",
             },
           ],
         },
       ],
     },
-
-    // ------------------------------------------------------------------
-    // 10. MAINTAIN LEAVE TABLE
-    // ------------------------------------------------------------------
     {
       id: "maintain-leave-table",
       title: "Maintain Leave Table",
@@ -716,34 +594,30 @@ export const generalMaintenanceChapter: GuideChapter = {
       steps: [
         {
           stepNumber: 1,
-          instruction: "Open Leave Table",
+          instruction: "Review the System Default Leave Table",
           image: {
-            src: "/images/2_general_maintenance/26_maintain_leave_table.png",
-            alt: "Navigate to Employee -> Leave -> Leave Table",
+            src: "/images/2_general maintenance/26_maintain_leave_table.png",
+            alt: "Edit default Leave Table L1 showing Annual and Medical Leave tiers",
           },
           subNotes: [
-            "From the top menu bar, click *Employee* -> *Leave* -> *Leave Table*.",
+            "Go to *Employee* -> *Leave* -> *Leave Table*.",
+            "Select the default leave table (*L1*) and click *Edit* to review the statutory Annual Leave and Medical Leave entitlements and carry-forward (*C/F*) limits by years of service.",
           ],
         },
         {
           stepNumber: 2,
-          instruction: "Review the Default Leave Table and Add a Leave Type",
+          instruction: "Create Additional Leave Tables (Optional)",
           image: {
-            src: "/images/2_general_maintenance/27_maintain_leave_table.png",
-            alt: "Edit Leave Table L1 and add a new leave type",
+            src: "/images/2_general maintenance/27_maintain_leave_table.png",
+            alt: "Add a new custom Leave Table for different departments or staff grades",
           },
           subNotes: [
-            "Select the default leave table (*L1*) and click *Edit*. It shows the entitlement and carry-forward (*C/F*) days by years of service for Annual Leave, Medical Leave, and Hospitalised Leave.",
-            "To add a leave type, click the *blank paper* icon on the right, choose the *Leave Code* (e.g., *Compassionate Leave*), and enter the *From Year*, *To Year*, *Entitlement*, and *C/F*. Click *OK*, then *Save*.",
-            "If another department needs a different leave entitlement, click *Add* on the Leave Table list to create a separate table.",
+            "If another department or staff grade requires different leave entitlements, click *Add*, enter a *Code* and *Description*, and click the *Blank Paper* icon on the right.",
+            "Select the *Leave Code* (e.g., *Annual Leave*), fill in the *From Year*, *To Year*, *Entitlement*, and *C/F* rows, and click *OK* followed by *Save*.",
           ],
         },
       ],
     },
-
-    // ------------------------------------------------------------------
-    // 11. MAINTAIN MISCELLANEOUS SETTING
-    // ------------------------------------------------------------------
     {
       id: "maintain-miscellaneous-setting",
       title: "Maintain Miscellaneous Setting",
@@ -751,93 +625,78 @@ export const generalMaintenanceChapter: GuideChapter = {
       steps: [
         {
           stepNumber: 1,
-          instruction: "Maintain Nationality",
+          instruction: "Maintain Nationality Codes",
           images: [
             {
-              src: "/images/2_general_maintenance/28_maintain_miscellaneous_nationality.png",
+              src: "/images/2_general maintenance/28_maintain_miscellaneous_nationality.png",
               alt: "Navigate to Employee -> Miscellaneous -> Nationality",
             },
             {
-              src: "/images/2_general_maintenance/29_maintain_miscellaneous_nationality.png",
-              alt: "Nationality list and Generate window with country list",
+              src: "/images/2_general maintenance/29_maintain_miscellaneous_nationality.png",
+              alt: "Nationality listing with IRAS Special Codes",
             },
           ],
           subNotes: [
-            "Go to *Employee* -> *Miscellaneous* -> *Nationality*.",
-            "Click *Generate*, tick the countries you need, and click *OK*. You can also use *Add* to enter a nationality manually.",
-            "Each nationality has a *Special Code*, which is the IRAS country and nationality code.",
+            "Go to *Employee* -> *Miscellaneous* -> *Nationality* to view or add nationality codes, ensuring each entry uses the official IRAS *Special Code* for IR8A tax submissions.",
           ],
-          callout: {
-            content:
-              "Refer to the IRAS list of country and nationality codes for the correct Special Code: https://www.iras.gov.sg/media/docs/default-source/uploadedfiles/pdf/list-of-country-and-nationality-codes.pdf?sfvrsn=55d9286c_0",
-          },
         },
         {
           stepNumber: 2,
-          instruction: "Maintain Race",
+          instruction: "Maintain Race Codes",
           images: [
             {
-              src: "/images/2_general_maintenance/30_maintain_miscellaneous_race.png",
+              src: "/images/2_general maintenance/30_maintain_miscellaneous_race.png",
               alt: "Navigate to Employee -> Miscellaneous -> Race",
             },
             {
-              src: "/images/2_general_maintenance/31_maintain_miscellaneous_race.png",
-              alt: "Race list and Add New Race form",
+              src: "/images/2_general maintenance/31_maintain_miscellaneous_race.png",
+              alt: "System default Race table",
             },
           ],
           subNotes: [
-            "Open *Employee* -> *Miscellaneous* -> *Race*. The system default races are *CH*, *ER*, *ID*, *MY*, and *SI*.",
-            "To add another race, click *Add*, enter the *Code*, *Description*, and *Special Code*, and click *Save*.",
-            "An employee's race and religion affect the CDAC, ECF, SINDA, MBMF, and Yayasan Mendaki fund deductions.",
+            "Open *Employee* -> *Miscellaneous* -> *Race* to verify the system default race list (*CH*, *ER*, *ID*, *MY*, *SI*), which determines self-help group fund deductions.",
           ],
         },
         {
           stepNumber: 3,
-          instruction: "Maintain Departments",
+          instruction: "Maintain Company Departments",
           images: [
             {
-              src: "/images/2_general_maintenance/32_maintain_miscellaneous_dept.png",
+              src: "/images/2_general maintenance/32_maintain_miscellaneous_dept.png",
               alt: "Navigate to Employee -> Miscellaneous -> Department",
             },
             {
-              src: "/images/2_general_maintenance/33_maintain_miscellaneous_dept.png",
-              alt: "Department list and Add New Department form",
+              src: "/images/2_general maintenance/33_maintain_miscellaneous_dept.png",
+              alt: "Department listing window",
             },
           ],
           subNotes: [
-            "Open *Employee* -> *Miscellaneous* -> *Department* and click *Add*.",
-            "Enter a *Department* code (e.g., *PUR*), a *Description*, and an optional *Seq. No.*, then click *Save*. Add departments to match your company.",
+            "Open *Employee* -> *Miscellaneous* -> *Department* and click *Add* to create departments matching your company structure (e.g., *ADMIN*, *SALES*).",
           ],
         },
         {
           stepNumber: 4,
-          instruction: "Maintain Public Holidays",
+          instruction: "Generate Annual Public Holidays",
           images: [
             {
-              src: "/images/2_general_maintenance/34_maintain_miscellaneous_holiday.png",
+              src: "/images/2_general maintenance/34_maintain_miscellaneous_holiday.png",
               alt: "Navigate to Employee -> Miscellaneous -> Holiday",
             },
             {
-              src: "/images/2_general_maintenance/35_maintain_miscellaneous_holiday.png",
-              alt: "Holiday list and Add New Holiday form",
+              src: "/images/2_general maintenance/35_maintain_miscellaneous_holiday.png",
+              alt: "Holiday table with Generate button",
             },
           ],
           subNotes: [
-            "Open *Employee* -> *Miscellaneous* -> *Holiday*.",
-            "Click *Generate* to create the public holidays for the year.",
-            "To add a holiday that is not in the list (e.g., *Vesak Day*), click *Add*, enter the *Date* and *Holiday* name, and click *Save*.",
+            "Open *Employee* -> *Miscellaneous* -> *Holiday* and click *Generate* (or *Add*) to populate the full year's public holidays.",
           ],
           callout: {
             content:
-              "Once the holidays are set up here, the system updates public holidays into payroll automatically. You do not need to enter them for each employee.",
+              "Once holidays are maintained here, the system automatically applies public holidays during payroll processing without requiring manual entry per employee.",
           },
         },
       ],
     },
-
-    // ------------------------------------------------------------------
-    // 12. MAINTAIN EMPLOYEE PROFILE
-    // ------------------------------------------------------------------
     {
       id: "maintain-employee-profile",
       title: "Maintain Employee Profile",
@@ -848,12 +707,12 @@ export const generalMaintenanceChapter: GuideChapter = {
           instruction: "Open Employee Maintenance and Click Add",
           images: [
             {
-              src: "/images/2_general_maintenance/36_maintain_employee_profile.png",
+              src: "/images/2_general maintenance/36_maintain_employee_profile.png",
               alt: "Navigate to Employee -> Employee Maintenance",
             },
             {
-              src: "/images/2_general_maintenance/37_maintain_employee_profile.png",
-              alt: "Click Add in the Employee window",
+              src: "/images/2_general maintenance/37_maintain_employee_profile.png",
+              alt: "Click Add in Employee Maintenance window",
             },
           ],
           subNotes: [
@@ -864,21 +723,22 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Complete the General Tab",
           image: {
-            src: "/images/2_general_maintenance/38_maintain_employee_profile_general.png",
-            alt: "Employee General tab with personal details",
+            src: "/images/2_general maintenance/38_maintain_employee_profile_general.png",
+            alt: "Fill in employee General tab personal details",
           },
           subNotes: [
-            "Enter the *Employee No.* and *Name*, then fill in the *General* tab. Fields with blue labels (I/C No., Date of Birth, Nationality, Marital Status) are required.",
+            "Enter *Employee No.* and *Name*, then fill in all mandatory fields marked with an asterisk (*).",
           ],
           fieldHints: [
             {
               field: "I/C No., Date of Birth & Nationality",
-              description: "These affect how the system calculates CPF.",
+              description:
+                "Required fields that determine the employee's statutory CPF contribution rate and age bracket.",
             },
             {
               field: "Race & Religion",
               description:
-                "These affect the CDAC, ECF, SINDA, MBMF, and Yayasan Mendaki fund deductions (optional).",
+                "Used to automatically deduct applicable self-help group funds (CDAC, ECF, SINDA, MBMF, and Yayasan Mendaki Fund).",
             },
           ],
         },
@@ -886,171 +746,125 @@ export const generalMaintenanceChapter: GuideChapter = {
           stepNumber: 3,
           instruction: "Complete the Employment Tab",
           image: {
-            src: "/images/2_general_maintenance/39_maintain_employee_profile_employment.png",
-            alt: "Employee Employment tab with salary and status details",
+            src: "/images/2_general maintenance/39_maintain_employee_profile_employment.png",
+            alt: "Fill in employee Employment tab salary and status details",
           },
           subNotes: [
-            "Open the *Employment* tab and fill in the salary, pay basis, join date, and status. Fields with blue labels (Basic Rate, Pay Basis, Date Joined) are required.",
+            "Switch to the *Employment* tab and fill in the employee's salary structure, join date, and employment status.",
           ],
           fieldHints: [
             {
               field: "Basic Rate, Pay Basis & Pay Period",
-              description: "These affect the payroll calculation.",
+              description:
+                "Defines the base salary amount and whether the employee is paid Monthly, Daily, or Hourly.",
             },
             {
               field: "Date Joined",
-              description: "This affects the annual leave calculation.",
+              description:
+                "Used to calculate pro-rated Annual Leave entitlement and length of service.",
             },
             {
               field: "Status",
               description:
-                "Shows whether the employee still works in the company. A resigned employee is set to Non-Active and no longer appears in payroll calculation.",
+                "Keep as 'Confirmed' (or active) so the employee appears in payroll runs; resigned staff set to 'Non-Active' are excluded automatically.",
             },
             {
-              field: "Entitle for Commission",
+              field: "Non-Citizen Details",
               description:
-                "Tick this for employees who receive commission, so they appear in the Commission payroll.",
-            },
-            {
-              field: "Non-Citizen",
-              description:
-                "For foreign workers, fill in the Resident Status, From Date, To Date, and FIN No.",
+                "For foreign staff, fill in Resident Status, From Date, To Date, and FIN No. / Work Permit details.",
             },
           ],
         },
         {
           stepNumber: 4,
-          instruction: "Complete the Statutory Accounts Tab",
-          image: {
-            src: "/images/2_general_maintenance/40_maintain_employee_profile_statutory_accounts.png",
-            alt: "Employee Statutory Accounts tab with CPF and Income Tax details",
-          },
+          instruction: "Configure Statutory Accounts & Tables",
+          images: [
+            {
+              src: "/images/2_general maintenance/40_maintain_employee_profile_statutory_accounts.png",
+              alt: "Configure CPF Table, Work Table, Leave Table, and Overtime Table",
+            },
+            {
+              src: "/images/2_general maintenance/41_maintain_employee_profile_setting.png",
+              alt: "Configure Employer Bank, Employee Bank, Branch Code, and Account No",
+            },
+          ],
           subNotes: [
-            "Open the *Statutory Accounts* tab and set up the employee's CPF and income tax details.",
+            "Open the *Accounts & Setting* tab to assign the employee's statutory tables, work/leave/overtime tables, and bank crediting details.",
           ],
           fieldHints: [
             {
-              field: "CPF Table & CPF No.",
+              field: "CPF Table",
               description:
-                "The CPF Table affects the CPF calculation. Click 'Copy from I/C No.' to use the I/C number as the CPF No.",
+                "Assigns the applicable CPF contribution tier (e.g., Citizen/PR 3 years onwards, 1st/2nd year PR, or No CPF).",
             },
             {
-              field: "Employer File & Income Tax",
+              field: "No SDL contribution / No Donation",
               description:
-                "Select the employer file for CPF and for Income Tax, and fill in the tax branch and tax no. if applicable.",
+                "Tick only if the employee is exempted from Skills Development Levy or self-help group donations (CDAC, ECF, MBMF, SINDA).",
             },
             {
-              field: "Commission & Encashment",
+              field: "Work, Leave & Overtimes Table",
               description:
-                "Choose whether commission and leave encashment are treated as Additional Wages for CPF.",
+                "Links the employee to their assigned working schedule, leave entitlement table, and overtime rate table.",
             },
             {
-              field: "Ceilings & Previous Employment",
+              field: "Levy Table",
               description:
-                "Optional. Use these for a custom CPF ceiling or for wages already subject to CPF in previous employment.",
+                "Assigns the Foreign Worker Levy tier for applicable foreign employees.",
             },
             {
-              field: "No SDL contribution",
-              description: "Disables SDL contribution for this employee.",
-            },
-            {
-              field: "No Donation",
+              field: "Employer Bank, Employee Bank, Branch Code & A/C No.",
               description:
-                "Disables the CDAC, ECF, MBMF, and SINDA deductions.",
+                "Disbursing bank and receiving employee bank account details used for GIRO/APS salary payments.",
             },
           ],
         },
         {
           stepNumber: 5,
-          instruction: "Complete the Setting Tab",
+          instruction: "Assign Fixed Allowances & Deductions and Save",
           image: {
-            src: "/images/2_general_maintenance/41_maintain_employee_profile_setting.png",
-            alt: "Employee Setting tab with tables, bank and levy details",
+            src: "/images/2_general maintenance/42_maintain_employee_profile_allowance_&_deduction.png",
+            alt: "Assign recurring allowances and deductions under Allowance & Deduction tab",
           },
           subNotes: [
-            "Open the *Setting* tab to assign the work, leave, and overtime tables and enter the bank details.",
-          ],
-          fieldHints: [
-            {
-              field: "Work Table, Leave Table # & Overtime Table",
-              description:
-                "Each employee can use a different table. Pick the one that applies.",
-            },
-            {
-              field: "Max. Pay to calculate OT",
-              description:
-                "Optional. Limits the pay amount used when calculating overtime for this employee.",
-            },
-            {
-              field: "Employer Bank",
-              description: "The company bank used to pay the salary.",
-            },
-            {
-              field: "Employee Bank, Bank Branch Code & A/C No.",
-              description:
-                "The employee's receiving bank, its branch code, and the account number.",
-            },
-            {
-              field: "Levy Table",
-              description: "This affects the foreign worker levy calculation.",
-            },
-          ],
-        },
-        {
-          stepNumber: 6,
-          instruction: "Assign Allowances and Deductions, then Save",
-          image: {
-            src: "/images/2_general_maintenance/42_maintain_employee_profile_allowance_and_deduction.png",
-            alt: "Employee Allowance & Deduction tab with rates",
-          },
-          subNotes: [
-            "Open the *Allowance & Deduction* tab and enter the *Rate* for each allowance and deduction that applies to this employee. A *Benefit In Kind (BIK)* list is also shown.",
-            "Click *Save* to create the employee record.",
+            "Open the *Allowance & Deduction* tab to assign any recurring monthly allowances or deductions for this employee, then click *Save*.",
           ],
         },
       ],
     },
-
-    // ------------------------------------------------------------------
-    // 13. MAINTAIN B/F LEAVE
-    // ------------------------------------------------------------------
     {
       id: "maintain-bf-leave",
       title: "Maintain B/F Leave",
-      menuPath: "Employee -> Leave -> Leave B/F To This Year",
+      menuPath: "Employee -> Leave -> Leave b/f to This Year",
       steps: [
         {
           stepNumber: 1,
           instruction: "Open Leave B/F To This Year",
           image: {
-            src: "/images/2_general_maintenance/43_maintain_BF_leave.png",
-            alt: "Navigate to Employee -> Leave -> Leave B/F To This Year",
+            src: "/images/2_general maintenance/43_maintain_BF_leave.png",
+            alt: "Navigate to Employee -> Leave -> Leave b/f to This Year",
           },
           subNotes: [
-            "From the top menu bar, click *Employee* -> *Leave* -> *Leave B/F To This Year*.",
+            "From the top menu bar, click *Employee* -> *Leave* -> *Leave b/f to This Year*.",
           ],
         },
         {
           stepNumber: 2,
-          instruction: "Enter the Brought-Forward Leave",
+          instruction: "Enter Brought-Forward Leave Balances",
           image: {
-            src: "/images/2_general_maintenance/44_maintain_BF_leave.png",
-            alt: "Enter brought-forward leave balances and save",
+            src: "/images/2_general maintenance/44_maintain_BF_leave.png",
+            alt: "Enter carried-forward Annual Leave balances and save",
           },
           subNotes: [
-            "Select the *Leave* type (e.g., *Annual Leave*), click *Refresh* to list the employees, enter each employee's balance in the *B/F* column, and click *Save*.",
+            "Select the *Leave* type (e.g., *Annual Leave*), enter each employee's carried-forward balance in the *B/F* column, and click *Save*.",
           ],
           callout: {
             content:
-              "Use this when you start using Million Payroll part-way through the year. For example, if you start in February, the leave and payroll for January are entered as brought-forward (b/f).",
+              "Use this screen when migrating mid-year from another payroll system (for example, starting Million Payroll in February and bringing forward unused leave balances from January).",
           },
         },
       ],
     },
-
-    // ------------------------------------------------------------------
-    // 14. PROCESS LEAVE UPDATE
-    // ------------------------------------------------------------------
     {
       id: "process-leave-update",
       title: "Process Leave Update",
@@ -1059,38 +873,31 @@ export const generalMaintenanceChapter: GuideChapter = {
         {
           stepNumber: 1,
           instruction: "Open Leave Update",
-          image: {
-            src: "/images/2_general_maintenance/45_process_leave_update.png",
-            alt: "Navigate to Employee -> Leave -> Leave Update",
-          },
+          images: [
+            {
+              src: "/images/2_general maintenance/45_process_leave_update.png",
+              alt: "Navigate to Employee -> Leave -> Leave Update",
+            },
+            {
+              src: "/images/2_general maintenance/46_process_leave_update.png",
+              alt: "Leave Update window checklist",
+            },
+          ],
           subNotes: [
-            "From the top menu bar, click *Employee* -> *Leave* -> *Leave Update*.",
+            "Go to *Employee* -> *Leave* -> *Leave Update*.",
+            "Before running the update, confirm that you have maintained the Leave Table, assigned a Leave Table to each employee, and entered each employee's Date Joined.",
           ],
         },
         {
           stepNumber: 2,
-          instruction: "Run the Leave Update",
+          instruction: "Generate Annual and Medical Leave Entitlements",
           image: {
-            src: "/images/2_general_maintenance/46_process_leave_update.png",
-            alt: "Leave Update window with all leave rows ticked",
+            src: "/images/2_general maintenance/47_process_leave_update.png",
+            alt: "Tick Annual Leave Entitle and Medical Leave Entitle and click OK",
           },
           subNotes: [
-            "Before you run it, make sure you have maintained the Leave Table, assigned a leave table to each employee, and entered each employee's Date Joined.",
-            "Tick the box in the header to select all rows, or tick only the ones you need: the *Entitlement* rows (Annual, Medical, Hospitalised), *Claimable*, and *Taken*.",
-            "Leave *From Emp No.* and *To Emp No.* blank for all employees, or choose a range.",
-            "Choose *Process until month of* (e.g., *December* to update the full year's entitlement), then click *OK*.",
-          ],
-        },
-        {
-          stepNumber: 3,
-          instruction: "Check the Employee Leave Balance",
-          image: {
-            src: "/images/2_general_maintenance/47_process_leave_update.png",
-            alt: "Employee Leave screen showing entitlement, B/F, taken, and balance",
-          },
-          subNotes: [
-            "Go to *Employee* -> *Employee Maintenance*, select an employee, and click *Leave* to check the *Entitle*, *B/F*, *Taken*, *Balance*, and *Total Claimable* for each leave type.",
-            "Click *Save* if you made any changes.",
+            "Tick *Annual Leave - Entitle* and *Medical Leave - Entitle*.",
+            "Set *Process until month of* to *December* (or your target cut-off month) and click *OK* to generate the year's leave entitlements.",
           ],
         },
       ],

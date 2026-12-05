@@ -15,11 +15,11 @@ export const processPayrollChapter: GuideChapter = {
           instruction: "Create a New Month End Payroll",
           images: [
             {
-              src: "/images/3_process_payroll/1_pay_process.png",
+              src: "/images/3_process payroll/1_pay_process.png",
               alt: "Navigate to Transaction -> Payroll",
             },
             {
-              src: "/images/3_process_payroll/2_pay_process.png",
+              src: "/images/3_process payroll/2_pay_process.png",
               alt: "Add new payroll and select Month End Pay",
             },
           ],
@@ -32,7 +32,7 @@ export const processPayrollChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Edit Employee Payroll Details and Process Pay",
           image: {
-            src: "/images/3_process_payroll/3_pay_process.png",
+            src: "/images/3_process payroll/3_pay_process.png",
             alt: "Edit employee payroll, save, and click Process Pay",
           },
           subNotes: [
@@ -45,19 +45,19 @@ export const processPayrollChapter: GuideChapter = {
           instruction: "View Payslip and Calculation Breakdown",
           images: [
             {
-              src: "/images/3_process_payroll/4_view_payslip.png",
+              src: "/images/3_process payroll/4_view_payslip.png",
               alt: "Click View Payslip after processing payroll",
             },
             {
-              src: "/images/3_process_payroll/5_view_payslip.png",
+              src: "/images/3_process payroll/5_view_payslip.png",
               alt: "View employee payslip summary",
             },
             {
-              src: "/images/3_process_payroll/6_view_payslip.png",
+              src: "/images/3_process payroll/6_view_payslip.png",
               alt: "Inspect View Calculation details",
             },
             {
-              src: "/images/3_process_payroll/7_view_payslip.png",
+              src: "/images/3_process payroll/7_view_payslip.png",
               alt: "Review detailed payslip earnings and deductions",
             },
           ],
@@ -77,7 +77,7 @@ export const processPayrollChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Create and Process 1st Half Payroll",
           image: {
-            src: "/images/3_process_payroll/8_edit_payroll.png",
+            src: "/images/3_process payroll/8_edit_payroll.png",
             alt: "Create and edit 1st Half payroll",
           },
           subNotes: [
@@ -90,7 +90,7 @@ export const processPayrollChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Create and Process 2nd Half Payroll",
           image: {
-            src: "/images/3_process_payroll/9_edit_payroll.png",
+            src: "/images/3_process payroll/9_edit_payroll.png",
             alt: "Create and edit 2nd Half payroll",
           },
           subNotes: [
@@ -110,11 +110,11 @@ export const processPayrollChapter: GuideChapter = {
           instruction: "Enable Commission Entitlement in Employee Profile",
           images: [
             {
-              src: "/images/3_process_payroll/10_maintain_employee_profile.png",
+              src: "/images/3_process payroll/10_maintain_employee_profile.png",
               alt: "Open Employee Maintenance to enable commission entitlement",
             },
             {
-              src: "/images/3_process_payroll/11_commission_pay_process.png",
+              src: "/images/3_process payroll/11_commission_pay_process.png",
               alt: "Tick Entitle for Commission under Employment tab",
             },
           ],
@@ -128,11 +128,11 @@ export const processPayrollChapter: GuideChapter = {
           instruction: "Create Commission Payroll and Enter Amounts",
           images: [
             {
-              src: "/images/3_process_payroll/12_commission_pay_process.png",
+              src: "/images/3_process payroll/12_commission_pay_process.png",
               alt: "Add new payroll with Payroll Type set to Commission",
             },
             {
-              src: "/images/3_process_payroll/13_commission_pay_process.png",
+              src: "/images/3_process payroll/13_commission_pay_process.png",
               alt: "Enter commission amount, save, and click Process Pay",
             },
           ],
@@ -145,7 +145,7 @@ export const processPayrollChapter: GuideChapter = {
           stepNumber: 3,
           instruction: "Organize Payroll Sequence Before Month End Pay",
           image: {
-            src: "/images/3_process_payroll/14_organize_payroll 1.png",
+            src: "/images/3_process payroll/14_organize_payroll 1.png",
             alt: "Drag Commission to the top row in Organize Payroll Sequence",
           },
           subNotes: [
@@ -168,7 +168,7 @@ export const processPayrollChapter: GuideChapter = {
           stepNumber: 1,
           instruction: "Create Bonus Payroll",
           image: {
-            src: "/images/3_process_payroll/15_bonus_pay_process.png",
+            src: "/images/3_process payroll/15_bonus_pay_process.png",
             alt: "Add new payroll and select Bonus as Payroll Type",
           },
           subNotes: [
@@ -180,7 +180,7 @@ export const processPayrollChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Enter Bonus Amounts and Process Pay",
           image: {
-            src: "/images/3_process_payroll/16_bonus_pay_process.png",
+            src: "/images/3_process payroll/16_bonus_pay_process.png",
             alt: "Enter bonus amount or months, save, and click Process Pay",
           },
           subNotes: [
@@ -200,15 +200,15 @@ export const processPayrollChapter: GuideChapter = {
           instruction: "Select Payroll Month and Payslip Format",
           images: [
             {
-              src: "/images/3_process_payroll/17_print_payslip.png",
+              src: "/images/3_process payroll/17_print_payslip.png",
               alt: "Navigate to Transaction -> Print Pay Slip",
             },
             {
-              src: "/images/3_process_payroll/18_print_payslip.png",
+              src: "/images/3_process payroll/18_print_payslip.png",
               alt: "Choose Payroll Month, employee range, and Payslip Format",
             },
             {
-              src: "/images/3_process_payroll/19_print_payslip.png",
+              src: "/images/3_process payroll/19_print_payslip.png",
               alt: "Preview formatted employee payslip",
             },
           ],
@@ -223,15 +223,15 @@ export const processPayrollChapter: GuideChapter = {
           instruction: "Customize or Amend Payslip Report Layout (Optional)",
           images: [
             {
-              src: "/images/3_process_payroll/20_amend_report_ver.png",
+              src: "/images/3_process payroll/20_amend_report_ver.png",
               alt: "Open payslip report customization options",
             },
             {
-              src: "/images/3_process_payroll/21_amend_report_ver.png",
+              src: "/images/3_process payroll/21_amend_report_ver.png",
               alt: "Edit report template fields and layout",
             },
             {
-              src: "/images/3_process_payroll/22_amend_report_ver.png",
+              src: "/images/3_process payroll/22_amend_report_ver.png",
               alt: "Preview updated payslip report version",
             },
           ],
@@ -251,11 +251,11 @@ export const processPayrollChapter: GuideChapter = {
           instruction: "Open Print Payment Advice",
           images: [
             {
-              src: "/images/3_process_payroll/23_print_payment_advise.png",
+              src: "/images/3_process payroll/23_print_payment_advise.png",
               alt: "Navigate to Transaction -> Print Payment Advice",
             },
             {
-              src: "/images/3_process_payroll/24_print_payment_advise.png",
+              src: "/images/3_process payroll/24_print_payment_advise.png",
               alt: "Select Payroll Month, Employer Bank, and payment filters",
             },
           ],
@@ -268,7 +268,7 @@ export const processPayrollChapter: GuideChapter = {
           stepNumber: 2,
           instruction: "Preview and Print Bank Payment Advice",
           image: {
-            src: "/images/3_process_payroll/25_print_payment_advise.png",
+            src: "/images/3_process payroll/25_print_payment_advise.png",
             alt: "Preview bank salary crediting payment advice report",
           },
           subNotes: [
